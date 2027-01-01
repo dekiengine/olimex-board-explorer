@@ -10,6 +10,7 @@
 #include <deki/assets/AssetRef.h>
 #include <deki/reflection/Property.h>
 
+#include <array>
 #include <cstdint>
 #include <span>
 #include <vector>
@@ -60,9 +61,6 @@ public:
     /// What is on the screen, and where.
     const MapView& View() const { return m_View; }
 
-    /// Where the next light starts: it spreads from `place`, at first `radius`
-    /// wide.
-    void SpreadFrom(Point place, float radius) { m_Light.SpreadFrom(place, radius); }
     /// Lights wires, and keeps `parts` bright. Those near `goal`, where the
     /// map goes, at `scale` come first.
     void Light(const WireChoice& choice, std::span<const uint16_t> parts, Point goal, float scale);
@@ -89,6 +87,13 @@ public:
     bool GetPieceVersion(uint32_t index, uint32_t& outVersion) const override;
 
 private:
+    enum class PieceKind : uint8_t
+    {
+        Board,
+        BrightPart,
+        // The end of light that runs along a wire.
+        Head,
+    };
     // A rectangle of a picture on the screen.
     struct Piece
     {
@@ -98,7 +103,10 @@ private:
         int32_t stride = 0;
         // Its middle, in metres from the object.
         Point middle;
-        bool isBright = false;
+        PieceKind kind = PieceKind::Board;
+        // 0xRRGGBB and 0 to 255, for a head.
+        uint32_t colour = 0xFFFFFF;
+        uint8_t alpha = 255;
     };
 
     const MapPicture& Shown() const
@@ -113,13 +121,20 @@ private:
     int SizeFor(float scale) const { return MapSizeFor(scale * m_Density); }
     void FindPieces();
     /// Adds what of `box`, in millimetres, is on the screen.
-    void AddPiece(const Box& box, bool isBright);
+    void AddPiece(const Box& box, PieceKind kind);
+    void AddHeads();
+    /// Where the map's corner is on the screen.
+    Point Origin() const;
+    /// Where the object's pieces have a place on the screen, in metres.
+    static Point PlaceOf(Point screen);
 
     MapPictures m_Pictures;
     MapPalette m_Palette;
     WireLight m_Light{ m_Pictures, m_Palette };
     std::vector<uint16_t> m_BrightParts;
     std::vector<Piece> m_Pieces;
+    // A soft dot for each size of picture, its alpha.
+    std::array<std::vector<uint8_t>, kMapSizes> m_Glows;
 
     MapView m_View;
     MapLook m_Look;

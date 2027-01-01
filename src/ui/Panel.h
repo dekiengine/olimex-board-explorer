@@ -105,7 +105,6 @@ private:
     Fitted m_Back;
     Fitted m_Edge;
     Fitted m_Brand;
-    Fitted m_BrandSub;
     Fitted m_Hint;
     Fitted m_Foot;
     // The keys and what they do, which a phone has not.

@@ -77,6 +77,15 @@ bool IsGroundFill(uint8_t pixel, bool showsTop, bool showsGround, bool showsBott
                                       (showsBottom && (pixel >> 2 & 3) == 1));
 }
 
+uint32_t MapPalette::HeadColour(bool isNear, bool isGround) const
+{
+    constexpr Colour kWhite = { 255.0f, 255.0f, 255.0f };
+    constexpr float kWhiteness = 0.65f;
+    const Colour& wire = isGround || (isNear && m_IsGroundAlone) ? kGroundLight : isNear ? kNearLight : kFarLight;
+    const Colour c = Mix(wire, kWhite, kWhiteness);
+    return Pack({ c.b, c.g, c.r });
+}
+
 void MapPalette::RateColours(Side side)
 {
     const uint32_t* const colours = side == Side::Copper ? m_Bright.data() : m_Own[static_cast<size_t>(side)].data();

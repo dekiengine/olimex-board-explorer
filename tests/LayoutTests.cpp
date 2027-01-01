@@ -97,6 +97,15 @@ TEST(Layout, ALargerScreenHasMoreOfTheMap)
     EXPECT_EQ(wider.kind, Layout::Kind::Wide);
     EXPECT_EQ(wider.map.width, 1300.0f);
     EXPECT_GT(wider.map.scales[0], kMapScales[0]);
+    // The whole board fills the map, clear of the buttons.
+    for (const Layout& layout : { LayoutFor(1920, 950, 1.0f), LayoutFor(2560, 1300, 1.0f), LayoutFor(1366, 768, 1.0f) })
+    {
+        const float across = layout.map.width - kMapWidth * layout.map.scales[0];
+        const float down = layout.map.height - kMapHeight * layout.map.scales[0];
+        EXPECT_GE(across, 13.9f);
+        EXPECT_GE(down * 0.5f + layout.map.wholeUp, 66.0f);
+        EXPECT_TRUE(across < 15.0f || down < 81.0f);
+    }
 }
 
 TEST(Layout, APhoneHasThePanelUnderTheMapOrBesideIt)

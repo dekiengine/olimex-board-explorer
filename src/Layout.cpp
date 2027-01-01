@@ -31,8 +31,10 @@ constexpr float kLeast = 356.0f;
 constexpr float kLargest = 1.5f;
 // A page lower than this has no room for the wide one.
 constexpr float kLowBelow = 560.0f;
-// The map of the scene.
-constexpr float kSceneMapWidth = kScreenWidth - kWidePanel;
+// The room around the whole board beside the wide panel: at its sides, and
+// above it and below, where the buttons are.
+constexpr float kWideAcross = 14.0f;
+constexpr float kWideDown = 80.0f;
 
 /// The density to draw at, no larger than `density`: text is only drawn sharp
 /// at whole and half ones, and at 64ths below 1.
@@ -50,12 +52,13 @@ float SmallDensity(float across, float pagePixels)
     return SharpDensity(std::max(std::min(density + 0.25f, across / kLeast), 0.1f));
 }
 
-std::array<float, kMapSizes> EnlargedScales(float times)
+/// The scene's steps of the zoom, from another scale for the whole board.
+std::array<float, kMapSizes> ScalesFrom(float whole)
 {
     std::array<float, kMapSizes> scales = kMapScales;
     for (float& scale : scales)
     {
-        scale *= times;
+        scale *= whole / kMapScales.front();
     }
     return scales;
 }
@@ -106,9 +109,9 @@ Layout LayoutFor(int width, int height, float pagePixels)
             layout.panel = { layout.width - kWidePanel, 0.0f, layout.width, layout.height };
             layout.map.width = layout.panel.left;
             layout.map.height = layout.height;
-            // As much larger as there is more room.
-            layout.map.scales =
-                EnlargedScales(std::min(layout.map.width / kSceneMapWidth, layout.height / kScreenHeight));
+            // On the scene's screen that is the scene's own scale.
+            layout.map.scales = ScalesFrom(
+                std::min((layout.map.width - kWideAcross) / kMapWidth, (layout.height - kWideDown) / kMapHeight));
             layout.map.closest = layout.map.scales.back();
             break;
         case Layout::Kind::Low:

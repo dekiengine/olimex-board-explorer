@@ -531,29 +531,22 @@ Point Explorer::ChangeSide(Point middle, float seconds)
 
 void Explorer::LightWires()
 {
-    PlaceLight();
-    m_Map->Light({ .nets = m_Selection.nets,
+    m_Map->Light({ .source = LightSource(),
+                   .nets = m_Selection.nets,
                    .groundTracks = m_Selection.groundTracks,
                    .isThrough = m_Selection.kind != Selection::Kind::Ground },
                  m_Selection.named, m_Camera.Goal(), m_Camera.GoalScale());
 }
 
-void Explorer::PlaceLight()
+WireSource Explorer::LightSource() const
 {
     const Selection::Kind kind = m_Selection.kind;
     if (kind == Selection::Kind::Part || kind == Selection::Kind::Topic)
     {
-        const Box box = m_Map->View().BoxOf(kBoardParts[m_Selection.parts.front()]);
-        m_Map->SpreadFrom(box.Middle(), std::min(box.Width(), box.Height()) * 0.3f);
+        return { .part = m_Selection.parts.front(), .place = {} };
     }
-    else if (m_Selection.topic < 0 && m_ClickedSide == m_Side)
-    {
-        m_Map->SpreadFrom(m_Clicked, 0.0f);
-    }
-    else
-    {
-        m_Map->SpreadFrom(m_Camera.Goal(), 0.0f);
-    }
+    const bool isClicked = m_Selection.topic < 0 && m_ClickedSide == m_Side;
+    return { .part = -1, .place = m_Map->View().ToBoard(isClicked ? m_Clicked : m_Camera.Goal()) };
 }
 
 // ----------------------------------------------------------------------------

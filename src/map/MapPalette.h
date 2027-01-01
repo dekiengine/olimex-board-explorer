@@ -64,6 +64,10 @@ public:
     /// The ground is what is lit: wires are in its colour.
     void SetGroundAlone(bool isAlone) { m_IsGroundAlone = isAlone; }
 
+    /// The bright end of light that runs, 0xRRGGBB: on the side looked at, seen
+    /// through the board, or along the ground.
+    uint32_t HeadColour(bool isNear, bool isGround) const;
+
     /// Before painting: finds how bright each of the picture's colours is.
     void RateColours(Side side);
     /// The backdrop a wire over this colour of the picture is mixed for, 0 to

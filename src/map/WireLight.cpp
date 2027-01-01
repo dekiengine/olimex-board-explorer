@@ -1,7 +1,5 @@
 #include "map/WireLight.h"
 
-#include "map/WirePainter.h"
-
 #include <deki/LogSystem.h>
 #include <deki/Time.h>
 
@@ -12,55 +10,68 @@ namespace
 {
 // Of each frame. Painting the wires of a large chip takes longer than one.
 constexpr uint64_t kPaintMicroseconds = 9000;
-// Less while it spreads, so that every frame has about the same to do.
-constexpr uint64_t kSpreadPaintMicroseconds = 4000;
+// Less while it runs, so that every frame has about the same to do.
+constexpr uint64_t kRunPaintMicroseconds = 4000;
 constexpr uint64_t kEraseMicroseconds = 2000;
-// How long the light takes to the edge of the view.
-constexpr float kSpreadSeconds = 0.7f;
-}  // namespace
+// How long it runs: a short wire is lit sooner.
+constexpr float kLeastSeconds = 0.4f;
+constexpr float kMostSeconds = 1.5f;
+constexpr float kSecondsPerMillimetre = 0.012f;
+// The heads fade over the last of it.
+constexpr float kFade = 0.25f;
+constexpr size_t kMostHeads = 96;
+constexpr float kEverywhere = WireEntry::kNever;
 
-void WireLight::SpreadFrom(Point place, float radius)
+float SecondsFor(float millimetres)
 {
-    m_From = place;
-    m_FromRadius = radius;
+    return std::min(kLeastSeconds + millimetres * kSecondsPerMillimetre, kMostSeconds);
 }
+}  // namespace
 
 void WireLight::Start(const WireChoice& choice, const MapView& goal)
 {
     Stop();
-    m_Spreads = true;
-    m_Reach = m_FromRadius;
+    m_Runs = true;
     m_Palette.SetGroundAlone(!choice.nets.empty() && choice.nets[0] >= kBoardGround);
 
-    const Point from = goal.ToBoard(m_From);
     std::vector<LitTrack> beside;
-    const auto add = [&](const BoardTrack& track, bool isGround)
-    {
-        if (!goal.Shows(track) && (!choice.isThrough || isGround))
-        {
-            return;
-        }
-        // A pad's corners are farther out than its side.
-        const float distance = track.DistanceTo(from) - track.width * 0.0075f - 0.15f;
-        const LitTrack lit = { static_cast<uint16_t>(&track - kBoardTracks.data()),
-                               static_cast<uint16_t>(std::max(distance, 0.0f) * 100.0f), isGround };
-        (goal.Reaches(track) ? m_Tracks : beside).push_back(lit);
-    };
+    const std::vector<WireEntry> entries = FollowNets(choice.nets, choice.source);
+    size_t next = 0;
     for (const uint16_t net : choice.nets)
     {
         for (const BoardTrack& track : kBoardNets[net].tracks)
         {
-            add(track, false);
+            const WireEntry& entry = entries[next++];
+            if (choice.isThrough || goal.Shows(track))
+            {
+                Add(static_cast<uint16_t>(&track - kBoardTracks.data()), entry, false, goal, beside);
+            }
         }
     }
-    for (const uint16_t track : choice.groundTracks)
+    const std::vector<WireEntry> groundEntries = FollowTracks(choice.groundTracks, choice.source);
+    for (size_t i = 0; i < groundEntries.size(); ++i)
     {
-        add(kBoardTracks[track], true);
+        if (goal.Shows(kBoardTracks[choice.groundTracks[i]]))
+        {
+            Add(choice.groundTracks[i], groundEntries[i], true, goal, beside);
+        }
     }
-    // Painted as the light comes to them, those beside the view last.
-    std::ranges::sort(m_Tracks, {}, &LitTrack::distance);
+    std::ranges::sort(m_Tracks, {}, [](const LitTrack& lit) { return lit.entry.begin; });
     m_InView = m_Tracks.size();
+    for (const LitTrack& lit : m_Tracks)
+    {
+        m_Farthest = std::max(m_Farthest, lit.end);
+    }
     m_Tracks.insert(m_Tracks.end(), beside.begin(), beside.end());
+}
+
+void WireLight::Add(uint16_t index, const WireEntry& entry, bool isGround, const MapView& goal,
+                    std::vector<LitTrack>& beside)
+{
+    const BoardTrack& track = kBoardTracks[index];
+    // A pad is lit at once.
+    const float length = track.isSquare ? 0.0f : std::max(entry.at, track.Length() - entry.at);
+    (goal.Reaches(track) ? m_Tracks : beside).push_back({ index, isGround, entry, entry.begin + length });
 }
 
 void WireLight::Stop()
@@ -76,7 +87,10 @@ void WireLight::Stop()
     m_EdgesAreOld = true;
     m_Rests = true;
     m_Tracks.clear();
+    m_Heads.clear();
     m_InView = 0;
+    m_Reach = m_Farthest = m_Seconds = 0.0f;
+    m_Runs = false;
 }
 
 bool WireLight::Animate(const MapView& view, const Sizes& sizes, float seconds)
@@ -97,24 +111,29 @@ bool WireLight::Animate(const MapView& view, const Sizes& sizes, float seconds)
         EraseHidden(view);
         return m_Changed;
     }
-    // It spreads where it is seen, also while the next size is painted.
+    // It runs where it is seen, also while the next size is painted. Not
+    // before all of the last step is there.
     MapPicture& shown = PictureOf(view.side, sizes.shown);
-    if (shown.IsLit() && m_Spreads)
+    if (shown.Light().isLit && m_Runs)
     {
         m_Changed = true;
-        Spread(shown, view, seconds);
+        if (shown.Light().reach >= m_Reach)
+        {
+            Run(seconds);
+        }
         if (sizes.shown != sizes.goal)
         {
-            shown.Reveal(ReachIn(shown), view.Area(), until);
+            PaintRun(shown, view, std::min(until, Deki::Time::GetTimeUs() + kRunPaintMicroseconds));
         }
     }
     MapPicture& next = PictureOf(view.side, sizes.goal);
-    const bool wasLit = next.IsLit();
+    const bool wasLit = next.Light().isLit;
     if (PaintSome(next, view, until) && wasLit)
     {
         EraseHidden(view);
     }
-    m_Changed = m_Changed || wasLit != next.IsLit();
+    m_Changed = m_Changed || wasLit != next.Light().isLit;
+    FindHeads(shown, view);
     return m_Changed;
 }
 
@@ -151,91 +170,152 @@ void WireLight::EraseHidden(const MapView& view)
     }
 }
 
-void WireLight::Spread(const MapPicture& picture, const MapView& view, float seconds)
+void WireLight::Run(float seconds)
 {
-    // To the corner of the view farthest from where it starts.
-    const float x = std::fabs(m_From.x - view.middle.x) + view.areaWidth * 0.5f / view.scale;
-    const float y = std::fabs(m_From.y - view.middle.y) + view.areaHeight * 0.5f / view.scale;
-    const float farthest = std::max(m_FromRadius, std::sqrt(x * x + y * y));
-    // At one speed, but not past what is painted.
-    const float next = m_Reach + (farthest - m_FromRadius) * seconds / kSpreadSeconds;
-    m_Reach = std::max(m_Reach, std::min(next, PaintedTo(picture)));
-    m_Spreads = m_Reach < farthest;
-}
-
-float WireLight::PaintedTo(const MapPicture& picture) const
-{
-    return picture.Painted() >= m_InView ? kMapWidth + kMapHeight : m_Tracks[picture.Painted()].distance * 0.01f;
-}
-
-uint16_t WireLight::ReachIn(const MapPicture& picture) const
-{
-    if (picture.Painted() >= m_InView && !m_Spreads)
+    // A frame that took long is no reason to jump.
+    m_Seconds += std::min(seconds, 0.05f);
+    const float part = m_Seconds / SecondsFor(m_Farthest);
+    if (part >= 1.0f)
     {
-        return MapPicture::kAll;
+        m_Reach = kEverywhere;
+        m_Runs = false;
+        return;
     }
-    return static_cast<uint16_t>(
-        std::min(std::min(m_Reach, PaintedTo(picture)) * picture.Scale(), MapPicture::kAll - 1.0f));
+    // Slower towards the end.
+    m_Reach = m_Farthest * part * (2.0f - part);
+}
+
+float WireLight::HeadsShown() const
+{
+    return std::min((1.0f - m_Seconds / SecondsFor(m_Farthest)) / kFade, 1.0f);
+}
+
+void WireLight::FindHeads(const MapPicture& picture, const MapView& view)
+{
+    m_Heads.clear();
+    if (!m_Runs || !picture.Light().isLit)
+    {
+        return;
+    }
+    const float reach = picture.Light().reach;
+    const Box area = view.Area();
+    for (size_t i = 0; i < m_InView && m_Tracks[i].entry.begin < reach; ++i)
+    {
+        const LitTrack& lit = m_Tracks[i];
+        if (lit.end <= reach)
+        {
+            continue;
+        }
+        const BoardTrack& track = kBoardTracks[lit.track];
+        const float length = track.Length();
+        const Point start = view.FromBoard(track.Start());
+        const Point end = view.FromBoard(track.End());
+        for (const float way : { 1.0f, -1.0f })
+        {
+            const float at = lit.entry.at + way * (reach - lit.entry.begin);
+            const Point place = { start.x + (end.x - start.x) * at / length,
+                                  start.y + (end.y - start.y) * at / length };
+            if (at > 0.0f && at < length && area.Contains(place))
+            {
+                if (m_Heads.size() == kMostHeads)
+                {
+                    return;
+                }
+                m_Heads.push_back({ place, m_Palette.HeadColour(view.Shows(track), lit.isGround) });
+            }
+        }
+    }
 }
 
 bool WireLight::PaintSome(MapPicture& picture, const MapView& view, uint64_t until)
 {
+    MapPicture::Progress& light = picture.Light();
     if (m_EdgesAreOld)
     {
         m_Palette.ForgetEdges();
         m_EdgesAreOld = false;
     }
-    if (picture.Painted() < m_Tracks.size())
+    m_Palette.RateColours(view.side);
+    const uint64_t paintUntil = m_Runs ? std::min(until, Deki::Time::GetTimeUs() + kRunPaintMicroseconds) : until;
+    if (light.reach < kEverywhere)
     {
-        m_Palette.RateColours(view.side);
-    }
-    if (picture.Painted() == 0)
-    {
-        picture.StartLight(m_From);
-    }
-    const uint64_t paintUntil = m_Spreads ? std::min(until, Deki::Time::GetTimeUs() + kSpreadPaintMicroseconds) : until;
-    PaintUpTo(m_InView, picture, view, paintUntil);
-    if (picture.Painted() >= m_InView || (m_Spreads && PaintedTo(picture) > m_Reach))
-    {
-        picture.SetLit();
-    }
-    if (!picture.IsLit())
-    {
-        return false;
-    }
-    const uint16_t reach = ReachIn(picture);
-    m_Changed = m_Changed || reach != picture.Reach();
-    if (!picture.Reveal(reach, view.Area(), until) || reach != MapPicture::kAll)
-    {
+        if (PaintRun(picture, view, paintUntil))
+        {
+            light.isLit = true;
+        }
         return false;
     }
     // Those beside the view, now that it is all there.
-    PaintUpTo(m_Tracks.size(), picture, view, paintUntil);
-    return picture.Painted() >= m_Tracks.size();
-}
-
-void WireLight::PaintUpTo(size_t end, MapPicture& picture, const MapView& view, uint64_t until)
-{
-    while (picture.Painted() < end && Deki::Time::GetTimeUs() < until)
+    for (; light.next < m_Tracks.size() && Deki::Time::GetTimeUs() < paintUntil; ++light.next)
     {
-        const LitTrack& lit = m_Tracks[picture.Painted()];
-        if (!PaintTrack(picture, view, lit))
-        {
-            DEKI_LOG_WARNING("BoardMap: no memory to light more than %u of %u pieces of wire",
-                             static_cast<unsigned>(picture.Painted()), static_cast<unsigned>(m_Tracks.size()));
-            picture.SetPainted(m_Tracks.size());
-            return;
-        }
-        picture.SetPainted(picture.Painted() + 1);
-        m_Palette.EdgesChanged();
-        m_Changed = m_Changed || (picture.Reach() == MapPicture::kAll && view.Reaches(kBoardTracks[lit.track]));
+        const LitTrack& lit = m_Tracks[light.next];
+        const BoardTrack& track = kBoardTracks[lit.track];
+        PaintTrack(picture, view, lit, { 0.0f, track.Length() });
+        m_Changed = m_Changed || view.Reaches(track);
     }
+    return light.next >= m_Tracks.size();
 }
 
-bool WireLight::PaintTrack(MapPicture& picture, const MapView& view, const LitTrack& lit)
+bool WireLight::PaintRun(MapPicture& picture, const MapView& view, uint64_t until)
+{
+    MapPicture::Progress& light = picture.Light();
+    while (light.reach < m_Reach)
+    {
+        if (light.next == 0)
+        {
+            light.goal = m_Reach;
+        }
+        for (; light.next < m_InView && m_Tracks[light.next].entry.begin < light.goal; ++light.next)
+        {
+            const LitTrack& lit = m_Tracks[light.next];
+            if (lit.end <= light.reach && lit.entry.begin < light.reach)
+            {
+                continue;
+            }
+            if (Deki::Time::GetTimeUs() >= until)
+            {
+                return false;
+            }
+            PaintNew(picture, view, lit);
+        }
+        light.reach = light.goal;
+        light.next = light.reach < kEverywhere ? 0 : m_InView;
+    }
+    return true;
+}
+
+bool WireLight::PaintNew(MapPicture& picture, const MapView& view, const LitTrack& lit)
 {
     const BoardTrack& track = kBoardTracks[lit.track];
-    if (PaintWire(picture, m_Palette, view, track, lit.isGround))
+    const float length = track.Length();
+    const float at = lit.entry.at;
+    const float was = picture.Light().reach - lit.entry.begin;
+    const float now = picture.Light().goal - lit.entry.begin;
+    if (track.isSquare || (was <= 0.0f && now >= std::max(at, length - at)))
+    {
+        return PaintTrack(picture, view, lit, { 0.0f, length });
+    }
+    if (was <= 0.0f)
+    {
+        return PaintTrack(picture, view, lit, { std::max(at - now, 0.0f), std::min(at + now, length) });
+    }
+    bool isPainted = true;
+    if (at + was < length)
+    {
+        isPainted = PaintTrack(picture, view, lit, { at + was, std::min(at + now, length) });
+    }
+    if (at - was > 0.0f)
+    {
+        isPainted = PaintTrack(picture, view, lit, { std::max(at - now, 0.0f), at - was }) && isPainted;
+    }
+    return isPainted;
+}
+
+bool WireLight::PaintTrack(MapPicture& picture, const MapView& view, const LitTrack& lit, Stretch stretch)
+{
+    const BoardTrack& track = kBoardTracks[lit.track];
+    m_Palette.EdgesChanged();
+    if (PaintWire(picture, m_Palette, view, track, stretch, lit.isGround))
     {
         return true;
     }
@@ -250,5 +330,10 @@ bool WireLight::PaintTrack(MapPicture& picture, const MapView& view, const LitTr
             }
         }
     }
-    return PaintWire(picture, m_Palette, view, track, lit.isGround);
+    if (PaintWire(picture, m_Palette, view, track, stretch, lit.isGround))
+    {
+        return true;
+    }
+    DEKI_LOG_WARNING("BoardMap: no memory to light all of %u pieces of wire", static_cast<unsigned>(m_Tracks.size()));
+    return false;
 }

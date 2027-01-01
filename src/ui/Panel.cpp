@@ -102,7 +102,6 @@ void Panel::Find(Deki::Scene* scene)
     m_Back.Find(scene, "PanelBack");
     m_Edge.Find(scene, "PanelEdge");
     m_Brand.Find(scene, "Brand");
-    m_BrandSub.Find(scene, "BrandSub");
     m_Hint.Find(scene, "ListHead");
     m_Foot.Find(scene, "ListFoot");
     m_Title.Find(scene, "DetailTitle");
@@ -161,7 +160,6 @@ void Panel::Arrange(const Layout& layout)
 {
     m_Layout = layout;
     m_Back.Fill(layout.panel);
-    Activate(m_BrandSub.Object(), !layout.IsCompact());
     for (const Fitted& key : m_Keys)
     {
         Activate(key.Object(), !layout.IsCompact());
@@ -190,7 +188,7 @@ void Panel::ArrangeWide()
     const Point low = { 0.0f, m_Layout.height - kScreenHeight };
     const Point lowRight = { right.x, low.y };
     m_Edge.Fill({ m_Layout.panel.left, 0.0f, m_Layout.panel.left + 1.0f, m_Layout.height });
-    for (Fitted* const thing : { &m_Brand, &m_BrandSub, &m_Hint, &m_Foot, &m_Title, &m_Text, &m_Mark })
+    for (Fitted* const thing : { &m_Brand, &m_Hint, &m_Foot, &m_Title, &m_Text, &m_Mark })
     {
         thing->Restore(right);
     }

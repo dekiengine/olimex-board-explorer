@@ -18,6 +18,7 @@ add_executable(BoardExplorerTests
     MapCameraTests.cpp
     MapViewTests.cpp
     SelectionTests.cpp
+    WirePathsTests.cpp
     ${SRC}/Layout.cpp
     ${SRC}/Selection.cpp
     ${SRC}/data/BoardData.cpp
@@ -26,6 +27,7 @@ add_executable(BoardExplorerTests
     ${SRC}/map/Lz4.cpp
     ${SRC}/map/MapCamera.cpp
     ${SRC}/map/MapView.cpp
+    ${SRC}/map/WirePaths.cpp
     ${SRC}/ui/CompactPanel.cpp
     ${SRC}/ui/TextLines.cpp)
 target_include_directories(BoardExplorerTests PRIVATE ${SRC})

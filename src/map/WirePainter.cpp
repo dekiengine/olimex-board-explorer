@@ -33,7 +33,7 @@ enum class WireKind : uint8_t
 /// A track as it lies in the picture, in millimetres from where it starts.
 struct Stroke
 {
-    Stroke(const MapPicture& picture, const MapView& view, const BoardTrack& track);
+    Stroke(const MapPicture& picture, const MapView& view, const BoardTrack& track, Stretch stretch);
 
     // Pixels a millimetre, and millimetres a pixel.
     float scale;
@@ -71,14 +71,17 @@ struct Stroke
     int bottom;
 };
 
-Stroke::Stroke(const MapPicture& picture, const MapView& view, const BoardTrack& track)
+Stroke::Stroke(const MapPicture& picture, const MapView& view, const BoardTrack& track, Stretch stretch)
     : scale(picture.Scale()),
       pixel(1.0f / scale),
       start(view.FromBoard(track.Start()))
 {
-    const Point end = view.FromBoard(track.End());
-    const float length = track.Length();
-    along = length > 0.0f ? Point{ (end.x - start.x) / length, (end.y - start.y) / length } : Point{ 1.0f, 0.0f };
+    Point end = view.FromBoard(track.End());
+    const float whole = track.Length();
+    along = whole > 0.0f ? Point{ (end.x - start.x) / whole, (end.y - start.y) / whole } : Point{ 1.0f, 0.0f };
+    const float length = stretch.to - stretch.from;
+    start = { start.x + along.x * stretch.from, start.y + along.y * stretch.from };
+    end = { start.x + along.x * length, start.y + along.y * length };
     isSlanted = std::fabs(along.y) > 0.001f;
     overX = std::fabs(along.x) > 0.001f ? 1.0f / along.x : 0.0f;
     overY = isSlanted ? 1.0f / along.y : 0.0f;
@@ -392,10 +395,11 @@ bool PaintRow(MapPicture& picture, MapPalette& palette, const Stroke& stroke, co
 }
 }  // namespace
 
-bool PaintWire(MapPicture& picture, MapPalette& palette, const MapView& view, const BoardTrack& track, bool isGround)
+bool PaintWire(MapPicture& picture, MapPalette& palette, const MapView& view, const BoardTrack& track, Stretch stretch,
+               bool isGround)
 {
     const WireKind kind = isGround ? WireKind::Ground : view.Shows(track) ? WireKind::Near : WireKind::Far;
-    const Stroke stroke(picture, view, track);
+    const Stroke stroke(picture, view, track, stretch);
     for (int y = stroke.top; y <= stroke.bottom; ++y)
     {
         const Row row(stroke, y);

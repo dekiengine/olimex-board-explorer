@@ -5,6 +5,7 @@
 #include "Selection.h"
 #include "map/MapCamera.h"
 #include "map/MapView.h"
+#include "map/WirePaths.h"
 #include "ui/MapLabels.h"
 #include "ui/Panel.h"
 
@@ -105,8 +106,8 @@ private:
     /// has it. What comes back is where it is meanwhile.
     Point ChangeSide(Point middle, float seconds);
     void LightWires();
-    /// The light starts at the part chosen, or where it was clicked.
-    void PlaceLight();
+    /// Where the light in the wires starts.
+    WireSource LightSource() const;
 
     /// The part under the pointer that has no name on the map yet, kGround or kNothing.
     int FindHovered();
