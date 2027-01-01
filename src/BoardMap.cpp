@@ -89,13 +89,22 @@ bool BoardMap::Unpack(Side side, const Deki2D::Sprite* file)
 // Looking
 // ----------------------------------------------------------------------------
 
+void BoardMap::Fit(float width, float height, float density, bool isSmooth)
+{
+    areaWidth = static_cast<int32_t>(std::ceil(width));
+    areaHeight = static_cast<int32_t>(std::ceil(height));
+    m_View.areaWidth = width;
+    m_View.areaHeight = height;
+    m_Density = density;
+    m_IsSmooth = isSmooth;
+    m_Changed = true;
+}
+
 void BoardMap::Look(Point middle, float scale)
 {
     m_Changed = m_Changed || middle != m_View.middle || scale != m_View.scale;
     m_View.middle = middle;
     m_View.scale = scale;
-    m_View.areaWidth = static_cast<float>(areaWidth);
-    m_View.areaHeight = static_cast<float>(areaHeight);
 }
 
 void BoardMap::Show(Side side, float seen)
@@ -172,8 +181,8 @@ void BoardMap::Animate(float seconds)
     {
         return;
     }
-    const int wanted = MapSizeFor(m_View.scale);
-    if (m_Light.Animate(m_View, { .shown = m_ShownSize, .wanted = wanted, .goal = MapSizeFor(m_GoalScale) }, seconds))
+    const int wanted = SizeFor(m_View.scale);
+    if (m_Light.Animate(m_View, { .shown = m_ShownSize, .wanted = wanted, .goal = SizeFor(m_GoalScale) }, seconds))
     {
         m_Changed = true;
     }
@@ -227,9 +236,9 @@ void BoardMap::AddPiece(const Box& box, bool isBright)
     const MapPicture& picture = Shown();
     const float own = picture.Scale();
     const float times = m_View.scale / own;
-    Point origin = { areaWidth * 0.5f - m_View.middle.x * m_View.scale,
-                     areaHeight * 0.5f - m_View.middle.y * m_View.scale };
-    if (times == 1.0f)
+    Point origin = { m_View.areaWidth * 0.5f - m_View.middle.x * m_View.scale,
+                     m_View.areaHeight * 0.5f - m_View.middle.y * m_View.scale };
+    if (times == 1.0f && !m_IsSmooth)
     {
         // Whole pixels, or the picture would be drawn between them.
         origin = { std::round(origin.x), std::round(origin.y) };
@@ -300,6 +309,7 @@ bool BoardMap::RenderPieceContent(uint32_t index, const Deki::Object*, QuadBlit:
     outSource.palette = piece.isBright ? m_Palette.Bright() : m_Palette.Dimmed();
     outSource.stride = piece.stride;
     outSource.pixelsPerMeter = kPixelsPerMeter;
+    outSource.filter = m_IsSmooth ? Deki::TextureFilter::Bilinear : Deki::TextureFilter::Point;
     outPivotX = outPivotY = 0.5f;
     outTintR = outTintG = outTintB = outTintA = 255;
     return true;

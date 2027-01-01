@@ -7,15 +7,12 @@
 
 namespace
 {
-// Room left around what is chosen, in pixels; below it are the buttons.
+// Room left at the sides of what is chosen, in pixels.
 constexpr float kRoomAcross = 60.0f;
-constexpr float kRoomDown = 170.0f;
-// How far up it sits, clear of them, and the whole board.
-constexpr float kBoxUp = 18.0f;
-constexpr float kWholeUp = 34.0f;
-// How far past its edges the board may be moved, in pixels.
+// How far past its sides the board may be moved.
 constexpr float kPastAcross = 20.0f;
-constexpr float kPastDown = 90.0f;
+// Two scales closer than this, as a share, are the same.
+constexpr float kSameScale = 1.01f;
 
 /// The nearest to `at` that keeps the board on the screen, in one direction.
 float Keep(float at, float whole, float half, float spare)
@@ -24,27 +21,49 @@ float Keep(float at, float whole, float half, float spare)
 }
 }  // namespace
 
-void MapCamera::SetArea(float width, float height)
+void MapCamera::SetFrame(const MapFrame& frame)
 {
-    m_AreaWidth = width;
-    m_AreaHeight = height;
+    const bool wasWhole = IsWhole();
+    m_Frame = frame;
+    Stop();
+    if (wasWhole)
+    {
+        ShowWhole();
+    }
+    m_GoalScale = std::clamp(m_GoalScale, frame.scales.front(), frame.closest);
+    m_Scale = m_GoalScale;
     KeepOnScreen();
+}
+
+bool MapCamera::IsWhole() const
+{
+    return m_GoalScale < m_Frame.scales.front() * kSameScale;
+}
+
+int MapCamera::Step() const
+{
+    int step = 0;
+    while (step < kMapSizes - 1 && m_GoalScale * kSameScale > m_Frame.scales[static_cast<size_t>(step) + 1])
+    {
+        ++step;
+    }
+    return step;
 }
 
 void MapCamera::KeepOnScreen()
 {
     const float scale = GoalScale();
-    m_Goal.x = Keep(m_Goal.x, kMapWidth, m_AreaWidth * 0.5f / scale, kPastAcross / scale);
-    m_Goal.y = Keep(m_Goal.y, kMapHeight, m_AreaHeight * 0.5f / scale, kPastDown / scale);
-    if (m_Size == 0)
+    m_Goal.x = Keep(m_Goal.x, kMapWidth, m_Frame.width * 0.5f / scale, kPastAcross / scale);
+    m_Goal.y = Keep(m_Goal.y, kMapHeight, m_Frame.height * 0.5f / scale, m_Frame.pastDown / scale);
+    if (IsWhole() || kMapHeight * scale <= m_Frame.height)
     {
-        m_Goal.y = kMapMiddle.y + kWholeUp / scale;
+        m_Goal.y = kMapMiddle.y + m_Frame.wholeUp / scale;
     }
 }
 
 void MapCamera::ShowWhole()
 {
-    m_Size = 0;
+    m_GoalScale = m_Frame.scales.front();
     m_Goal = kMapMiddle;
     m_IsHolding = false;
     KeepOnScreen();
@@ -52,29 +71,40 @@ void MapCamera::ShowWhole()
 
 void MapCamera::ShowBox(const Box& box)
 {
-    m_Size = 0;
-    for (int size = 1; size < kMapSizes; ++size)
+    const auto fits = [&](float scale)
     {
-        const float scale = kMapScales[static_cast<size_t>(size)];
-        if (box.Width() * scale < m_AreaWidth - kRoomAcross && box.Height() * scale < m_AreaHeight - kRoomDown)
-        {
-            m_Size = size;
-        }
+        return box.Width() * scale < m_Frame.width - kRoomAcross &&
+               box.Height() * scale < m_Frame.height - m_Frame.boxRoomDown;
+    };
+    m_GoalScale = m_Frame.scales.front();
+    if (m_Frame.isFitted)
+    {
+        const float fitting = std::min((m_Frame.width - kRoomAcross) / std::max(box.Width(), 0.1f),
+                                       (m_Frame.height - m_Frame.boxRoomDown) / std::max(box.Height(), 0.1f));
+        m_GoalScale = std::clamp(fitting, m_Frame.scales.front(), m_Frame.scales.back());
+    }
+    else if (const auto it = std::find_if(m_Frame.scales.rbegin(), m_Frame.scales.rend(), fits);
+             it != m_Frame.scales.rend())
+    {
+        m_GoalScale = *it;
     }
     m_Goal = box.Middle();
-    m_Goal.y += kBoxUp / GoalScale();
+    m_Goal.y += m_Frame.boxUp / GoalScale();
     Stop();
     KeepOnScreen();
 }
 
 void MapCamera::Zoom(int steps, Point screen, Point place)
 {
-    const int size = std::clamp(m_Size + steps, 0, kMapSizes - 1);
-    if (size == m_Size)
+    // Between two steps, the way down starts at the nearer one.
+    const bool isPast = m_GoalScale > m_Frame.scales[static_cast<size_t>(Step())] * kSameScale;
+    const int step = std::clamp(Step() + steps + (isPast && steps < 0 ? 1 : 0), 0, kMapSizes - 1);
+    const float scale = m_Frame.scales[static_cast<size_t>(step)];
+    if (scale == m_GoalScale || (steps > 0 && scale < m_GoalScale))
     {
         return;
     }
-    m_Size = size;
+    m_GoalScale = scale;
     StopSliding();
     m_IsHolding = true;
     m_HeldPlace = place;
@@ -85,8 +115,8 @@ void MapCamera::Zoom(int steps, Point screen, Point place)
 
 Point MapCamera::HeldMiddle(float scale) const
 {
-    return { m_HeldPlace.x - (m_HeldScreen.x - m_AreaWidth * 0.5f) / scale,
-             m_HeldPlace.y - (m_HeldScreen.y - m_AreaHeight * 0.5f) / scale };
+    return { m_HeldPlace.x - (m_HeldScreen.x - m_Frame.width * 0.5f) / scale,
+             m_HeldPlace.y - (m_HeldScreen.y - m_Frame.height * 0.5f) / scale };
 }
 
 void MapCamera::TurnOver()
@@ -106,6 +136,25 @@ void MapCamera::Stop()
 {
     m_IsHolding = false;
     StopSliding();
+}
+
+void MapCamera::Hold(Point middle)
+{
+    Stop();
+    m_Goal = middle;
+    m_GoalScale = m_Scale;
+}
+
+void MapCamera::Pinch(float times, Point from, Point to)
+{
+    const auto fromMiddle = [this](Point screen) -> Point
+    { return { (screen.x - m_Frame.width * 0.5f) / m_Scale, (screen.y - m_Frame.height * 0.5f) / m_Scale }; };
+    const Point before = fromMiddle(from);
+    const Point place = { m_Goal.x + before.x, m_Goal.y + before.y };
+    m_Scale = m_GoalScale = std::clamp(m_Scale * times, m_Frame.scales.front(), m_Frame.closest);
+    const Point after = fromMiddle(to);
+    m_Goal = { place.x - after.x, place.y - after.y };
+    KeepOnScreen();
 }
 
 Point MapCamera::Drag(Point pixels, float seconds)

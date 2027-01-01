@@ -39,6 +39,10 @@ public:
     DEKI_TOOLTIP("Its height in pixels.")
     int32_t areaHeight = 720;
 
+    /// For a screen with `density` of its own pixels in one of the map's. The
+    /// pictures are then drawn at other sizes than their own, and smoothly.
+    void Fit(float width, float height, float density, bool isSmooth);
+
     /// Unpacks the next of the pictures, a fifth of a second's work. True once
     /// all are there.
     bool Load();
@@ -105,6 +109,8 @@ private:
     bool Unpack(Side side, const Deki2D::Sprite* file);
     /// Shows the picture that fits the scale, once it is as far as the one before.
     void SwitchSize(int wanted);
+    /// The picture for a scale, on this screen.
+    int SizeFor(float scale) const { return MapSizeFor(scale * m_Density); }
     void FindPieces();
     /// Adds what of `box`, in millimetres, is on the screen.
     void AddPiece(const Box& box, bool isBright);
@@ -117,6 +123,8 @@ private:
 
     MapView m_View;
     MapLook m_Look;
+    float m_Density = 1.0f;
+    bool m_IsSmooth = false;
     float m_GoalScale = kMapScales[0];
     int m_ShownSize = 0;
 

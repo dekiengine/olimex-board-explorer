@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Geometry.h"
+#include "Layout.h"
 #include "Selection.h"
 #include "map/MapCamera.h"
 #include "map/MapView.h"
@@ -54,8 +55,9 @@ private:
         // How far it went since it was pressed, in pixels.
         float dragged = 0.0f;
         bool isDown = false;
-        // Shown once it moved.
+        // Shown once it moved; a finger never is.
         bool isSeen = false;
+        bool isFinger = false;
         // The button it was pressed on, or null for the map.
         const Button* pressedOn = nullptr;
 
@@ -71,16 +73,22 @@ private:
         bool operator==(const GroundLook&) const = default;
     };
 
+    /// Lays everything out for the screen, if that is another than before.
+    void FitScreen();
     void OnInput(const DekiInput::InputEvent& event);
     void OnPress();
     void OnRelease();
+    /// Two fingers on the map zoom and move it.
+    void OnPinch(const DekiInput::InputEvent& event, Point middle);
     void OnKey(uint32_t key);
     void Press(const Button& button);
     void ClickMap();
-    bool IsOnMap() const;
+    bool IsOnMap(Point screen) const;
 
     /// Lights it, tells about it and goes to it.
     void Choose(Selection selection);
+    /// Goes to what is chosen.
+    void GoToSelection();
     void ChooseTopic(int topic);
     void ShowFirst();
     void ShowAll();
@@ -108,6 +116,8 @@ private:
     static constexpr int kNothing = -1;
     static constexpr int kGround = -2;
 
+    Layout m_Layout;
+    Deki::Object* m_View = nullptr;
     BoardMap* m_Map = nullptr;
     MapCamera m_Camera;
     Panel m_Panel;
@@ -132,6 +142,8 @@ private:
     LayerShares m_LayerShares = { 1.0f, 1.0f, 1.0f, 1.0f };
 
     Pointer m_Pointer;
+    // The middle between two fingers, while they are on the map.
+    std::optional<Point> m_Pinched;
     std::optional<GroundLook> m_GroundLook;
     bool m_IsOnGround = false;
 

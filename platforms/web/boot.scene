@@ -10,6 +10,7 @@
           "components": [
             {
               "properties": {
+                "followWindow": true,
                 "windowScale": 1
               },
               "type": "DekiSdl3::SDL3DisplaySetup"

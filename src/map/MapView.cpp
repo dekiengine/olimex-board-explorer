@@ -1,6 +1,7 @@
 #include "map/MapView.h"
 
 #include <algorithm>
+#include <cmath>
 #include <limits>
 
 namespace
@@ -95,7 +96,7 @@ bool MapView::Reaches(const BoardTrack& track) const
            std::min(a.y, b.y) < area.bottom + kRoom && std::max(a.y, b.y) > area.top - kRoom;
 }
 
-int MapView::PartAt(Point screen) const
+int MapView::PartAt(Point screen, float reach) const
 {
     // The copper has no parts on it.
     if (side == Side::Copper)
@@ -105,6 +106,8 @@ int MapView::PartAt(Point screen) const
     const Point place = FromScreen(screen);
     int best = -1;
     float smallest = std::numeric_limits<float>::max();
+    int near = -1;
+    float nearest = reach / scale;
     for (size_t i = 0; i < kBoardParts.size(); ++i)
     {
         const BoardPart& part = kBoardParts[i];
@@ -119,8 +122,15 @@ int MapView::PartAt(Point screen) const
             smallest = area;
             best = static_cast<int>(i);
         }
+        const float away = std::hypot(place.x - std::clamp(place.x, box.left, box.right),
+                                      place.y - std::clamp(place.y, box.top, box.bottom));
+        if (away < nearest)
+        {
+            nearest = away;
+            near = static_cast<int>(i);
+        }
     }
-    return best;
+    return best >= 0 ? best : near;
 }
 
 int MapView::NetAt(Point screen, const LayerShares& layers, int first) const

@@ -96,3 +96,18 @@ TEST(MapView, PicksThePictureForAScale)
     EXPECT_EQ(MapSizeFor(kMapScales[2]), 2);
     EXPECT_EQ(MapSizeFor(100.0f), 2);
 }
+
+TEST(MapView, AFingerFindsThePartNearIt)
+{
+    MapView view = ViewOf(Side::Front, 4.0f);
+    const int part = FindPart("U1");
+    const Box box = view.BoxOf(kBoardParts[static_cast<size_t>(part)]);
+    view.middle = box.Middle();
+    // Every part is its own nearest in its middle, reach or not.
+    EXPECT_EQ(view.PartAt(view.ToScreen(box.Middle()), 12.0f), part);
+    // Above the board there is nothing for a mouse, and its edge for a finger.
+    const Point above = view.ToScreen({ 45.0f, -50.0f });
+    EXPECT_EQ(view.PartAt(above), -1);
+    EXPECT_EQ(view.PartAt(above, 12.0f), -1);
+    EXPECT_GE(view.PartAt(above, 1000.0f), 0);
+}

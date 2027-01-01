@@ -18,6 +18,8 @@ struct Box
     float right = 0.0f;
     float bottom = 0.0f;
 
+    bool operator==(const Box&) const = default;
+
     float Width() const { return right - left; }
     float Height() const { return bottom - top; }
     Point Middle() const { return { (left + right) * 0.5f, (top + bottom) * 0.5f }; }

@@ -61,8 +61,9 @@ struct MapView
     /// Whether a track, on any side, is in the area.
     bool Reaches(const BoardTrack& track) const;
 
-    /// The part at a place on the screen, or -1.
-    int PartAt(Point screen) const;
+    /// The part at a place on the screen, or -1. Where there is none, the
+    /// nearest no farther than `reach` pixels: a finger is not exact.
+    int PartAt(Point screen, float reach = 0.0f) const;
     /// The wire there, among the nets from `first` on, or -1. In the copper
     /// only the layers that show are looked at.
     int NetAt(Point screen, const LayerShares& layers, int first = 0) const;

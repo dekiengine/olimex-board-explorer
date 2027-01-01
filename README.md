@@ -44,7 +44,8 @@ a keyboard is plugged in.
 
 To try it without a board, press Play in the editor, or
 [open it in a browser](https://dekiengine.com/play/olimex/). The **Web** platform
-builds that one.
+builds that one. It fills the window it is in: on a phone the panel goes under the
+map, or beside it when the phone is turned, and two fingers zoom.
 
 The map shows revision D of the board. The program runs on revision C too. Deki's
 support for the board is experimental, and a revision C can freeze now and then;
@@ -54,7 +55,7 @@ the reset button starts it again.
 
 | Folder | What |
 | --- | --- |
-| `src/` | `Explorer` is the mouse, the keys and what follows from them. `Selection` is what is lit and said. `BoardMap` is the map as a component of the scene |
+| `src/` | `Explorer` is the mouse, the keys and what follows from them. `Selection` is what is lit and said. `BoardMap` is the map as a component of the scene. `Layout` is how the screen is shared, on a monitor and on a phone |
 | `src/map/` | Draws the board: where things are, how the map moves, its pixels and colours, the light in the wires |
 | `src/ui/` | The panel, and the names on the map |
 | `src/data/` | The board's parts and wires, and the text of the topics |

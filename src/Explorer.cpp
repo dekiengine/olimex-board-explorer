@@ -9,10 +9,13 @@
 
 #include "deki-input/DekiInput.h"
 #include "deki-input/Keys.h"
+#include "deki-rendering/CameraComponent.h"
 
+#include <deki/Engine.h>
 #include <deki/Object.h>
 #include <deki/Scene.h>
 #include <deki/Time.h>
+#include <deki/providers/IRenderSystem.h>
 
 #include <algorithm>
 #include <cmath>
@@ -24,6 +27,9 @@ namespace
 constexpr float kDragStarts = 5.0f;
 // How far past the map's edge it may still be moved.
 constexpr float kDragRoom = 100.0f;
+// A finger moves more before it does, and finds parts this far from it.
+constexpr float kFingerDragStarts = 10.0f;
+constexpr float kFingerReach = 12.0f;
 // What an arrow key gives the map, in pixels a second.
 constexpr float kKeySpeed = 900.0f;
 // How long a side takes to go, and the next to come.
@@ -43,7 +49,7 @@ float Smooth(float share)
 
 bool Explorer::Pointer::IsDragging() const
 {
-    return isDown && dragged > kDragStarts;
+    return isDown && dragged > (isFinger ? kFingerDragStarts : kDragStarts);
 }
 
 Explorer::~Explorer()
@@ -62,14 +68,49 @@ void Explorer::Start()
     m_Labels.Find(scene);
     m_Tip.Find(scene, "Tip");
     m_PointerObject = FindObject(scene, "Pointer");
+    m_View = FindObject(scene, "Camera");
     m_Pointer.at = { kScreenWidth * 0.5f, kScreenHeight * 0.5f };
     m_Listener = DekiInput::DekiInput::RegisterEventCallback([this](const DekiInput::InputEvent& e) { OnInput(e); });
+    FitScreen();
     if (m_Map)
     {
-        m_Camera.SetArea(static_cast<float>(m_Map->areaWidth), static_cast<float>(m_Map->areaHeight));
         m_Map->Look(m_Camera.Goal(), m_Camera.Scale());
     }
     ShowFirst();
+}
+
+void Explorer::FitScreen()
+{
+    const Deki::IRenderSystem* const screen = Deki::Engine::GetInstance().GetRenderSystem();
+    const int width = screen ? static_cast<int>(screen->GetScreenWidth()) : 0;
+    const int height = screen ? static_cast<int>(screen->GetScreenHeight()) : 0;
+    const Layout layout =
+        width > 0 && height > 0 ? LayoutFor(width, height, PagePixels()) : LayoutFor(kScreenWidth, kScreenHeight, 1.0f);
+    if (layout == m_Layout)
+    {
+        return;
+    }
+    m_Layout = layout;
+    // The scene's top left corner stays in the screen's.
+    PutAt(m_View, { layout.width * 0.5f, layout.height * 0.5f });
+    if (auto* const camera = m_View ? m_View->GetComponent<DekiRendering::CameraComponent>() : nullptr)
+    {
+        camera->orthoHeight = layout.height / kPixelsPerMeter;
+    }
+    m_Panel.Arrange(layout);
+    m_Camera.SetFrame(layout.map);
+    m_Pointer.isDown = false;
+    m_Pinched.reset();
+    if (m_Map)
+    {
+        const bool isScenes = width == kScreenWidth && height == kScreenHeight && !layout.IsCompact();
+        m_Map->Fit(layout.map.width, layout.map.height, layout.density, !isScenes);
+    }
+    if (!m_Selection.IsEmpty())
+    {
+        m_Panel.Show(m_Selection);
+        GoToSelection();
+    }
 }
 
 void Explorer::ShowFirst()
@@ -100,6 +141,7 @@ void Explorer::Update()
     {
         m_Map->Load();
     }
+    FitScreen();
     Tour(seconds);
     if (m_Map)
     {
@@ -108,8 +150,10 @@ void Explorer::Update()
         m_Panel.Animate({ .selection = m_Selection,
                           .side = m_Side,
                           .layersOn = m_LayersOn,
-                          .size = m_Camera.Size(),
-                          .hovered = m_Pointer.IsDragging() ? nullptr : m_Panel.ButtonAt(m_Pointer.at) },
+                          .times = m_Camera.Times(),
+                          .hovered = m_Pointer.IsDragging() || (m_Pointer.isFinger && !m_Pointer.isDown)
+                                         ? nullptr
+                                         : m_Panel.ButtonAt(m_Pointer.at) },
                         seconds);
         m_Labels.Show(isNamed ? std::span<const uint16_t>(m_Selection.named) : std::span<const uint16_t>(),
                       m_Map->View());
@@ -158,28 +202,32 @@ void Explorer::OnInput(const DekiInput::InputEvent& event)
     using Type = DekiInput::InputEventType;
     m_Idle = 0.0f;
     m_IsTouring = false;
-    const Point at = { static_cast<float>(event.x), static_cast<float>(event.y) };
+    const Point at = { static_cast<float>(event.x) / m_Layout.density, static_cast<float>(event.y) / m_Layout.density };
+    const bool isFinger = event.touch || event.type == Type::TouchMove || event.type == Type::TouchDown;
     switch (event.type)
     {
         case Type::MouseMove:
         case Type::TouchMove:
             m_Pointer.at = at;
-            m_Pointer.isSeen = true;
+            m_Pointer.isFinger = isFinger;
+            m_Pointer.isSeen = !isFinger;
             break;
         case Type::MouseButtonDown:
         case Type::TouchDown:
             m_Pointer.at = at;
-            m_Pointer.isSeen = true;
+            m_Pointer.isFinger = isFinger;
+            m_Pointer.isSeen = !isFinger;
             OnPress();
             break;
         case Type::MouseButtonUp:
         case Type::TouchUp: OnRelease(); break;
         case Type::MouseWheel:
-            if (IsOnMap())
+            if (IsOnMap(m_Pointer.at))
             {
                 Zoom(event.wheel > 0 ? 1 : -1, m_Pointer.at);
             }
             break;
+        case Type::Pinch: OnPinch(event, at); break;
         case Type::KeyDown: OnKey(event.key); break;
         default: break;
     }
@@ -212,6 +260,26 @@ void Explorer::OnRelease()
     }
 }
 
+void Explorer::OnPinch(const DekiInput::InputEvent& event, Point middle)
+{
+    // The finger that was there first neither presses nor moves anything now.
+    m_Pointer.isDown = false;
+    if (!event.pressed || !m_Map)
+    {
+        m_Pinched.reset();
+    }
+    else if (m_Pinched)
+    {
+        m_Camera.Pinch(event.pinch, *m_Pinched, middle);
+        m_Pinched = middle;
+    }
+    else if (IsOnMap(middle))
+    {
+        m_Camera.Hold(m_Map->View().middle);
+        m_Pinched = middle;
+    }
+}
+
 void Explorer::OnKey(uint32_t key)
 {
     namespace Keys = DekiInput::Keys;
@@ -221,7 +289,7 @@ void Explorer::OnKey(uint32_t key)
         ChooseTopic(static_cast<int>(key - '1'));
         return;
     }
-    const Point middle = { m_Map ? m_Map->areaWidth * 0.5f : 0.0f, m_Map ? m_Map->areaHeight * 0.5f : 0.0f };
+    const Point middle = { m_Layout.map.width * 0.5f, m_Layout.map.height * 0.5f };
     switch (key)
     {
         case Keys::Esc: ShowAll(); break;
@@ -263,20 +331,21 @@ void Explorer::Press(const Button& button)
     }
 }
 
-bool Explorer::IsOnMap() const
+bool Explorer::IsOnMap(Point screen) const
 {
-    return m_Map && m_Pointer.at.x < static_cast<float>(m_Map->areaWidth);
+    return m_Map && screen.x < m_Layout.map.width && screen.y < m_Layout.map.height;
 }
 
 void Explorer::ClickMap()
 {
-    if (!IsOnMap())
+    if (!IsOnMap(m_Pointer.at))
     {
         return;
     }
     m_Clicked = m_Map->View().FromScreen(m_Pointer.at);
     m_ClickedSide = m_Side;
-    if (const int part = m_Map->View().PartAt(m_Pointer.at); part >= 0)
+    const float reach = m_Pointer.isFinger ? kFingerReach : 0.0f;
+    if (const int part = m_Map->View().PartAt(m_Pointer.at, reach); part >= 0)
     {
         Choose(SelectPart(part));
     }
@@ -307,7 +376,11 @@ void Explorer::Choose(Selection selection)
         m_Side = *m_Selection.isBack ? Side::Back : Side::Front;
     }
     m_Panel.Show(m_Selection);
+    GoToSelection();
+}
 
+void Explorer::GoToSelection()
+{
     if (m_Selection.kind == Selection::Kind::Ground)
     {
         // From the map it stays where it is: that is where it was clicked.
@@ -419,7 +492,12 @@ Point Explorer::MoveMiddle(float seconds)
         m_Pointer.dragged += std::fabs(moved.x) + std::fabs(moved.y);
         m_Pointer.last = m_Pointer.at;
     }
-    if (m_Pointer.IsDragging() && !m_Pointer.pressedOn && m_Pointer.at.x < m_Map->areaWidth + kDragRoom)
+    if (m_Pinched)
+    {
+        return m_Camera.Goal();
+    }
+    if (m_Pointer.IsDragging() && !m_Pointer.pressedOn && m_Pointer.at.x < m_Layout.map.width + kDragRoom &&
+        m_Pointer.at.y < m_Layout.map.height + kDragRoom)
     {
         return m_Camera.Drag(moved, seconds);
     }
@@ -490,7 +568,7 @@ bool Explorer::IsGroundUnderPointer() const
 
 int Explorer::FindHovered()
 {
-    if (!m_Pointer.isSeen || m_IsTouring || m_Pointer.isDown || !IsOnMap() || m_Seen < 1.0f ||
+    if (!m_Pointer.isSeen || m_IsTouring || m_Pointer.isDown || !IsOnMap(m_Pointer.at) || m_Seen < 1.0f ||
         m_Panel.ButtonAt(m_Pointer.at))
     {
         return kNothing;
@@ -530,7 +608,7 @@ void Explorer::ShowTip()
     }
     m_Tip.Show(hovered != kNothing);
     const float half = m_Tip.Width() * 0.5f;
-    const float x = std::clamp(m_Pointer.at.x + kBeside.x + half, half + kLeftRoom,
-                               static_cast<float>(m_Map->areaWidth) - kRightRoom - half);
+    const float x =
+        std::clamp(m_Pointer.at.x + kBeside.x + half, half + kLeftRoom, m_Layout.map.width - kRightRoom - half);
     m_Tip.MoveTo({ std::round(x), std::round(std::max(m_Pointer.at.y + kBeside.y, kTopRoom)) });
 }

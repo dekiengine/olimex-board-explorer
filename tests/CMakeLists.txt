@@ -13,17 +13,21 @@ FetchContent_MakeAvailable(googletest)
 set(SRC ${CMAKE_CURRENT_SOURCE_DIR}/../src)
 add_executable(BoardExplorerTests
     BoardDataTests.cpp
+    LayoutTests.cpp
     Lz4Tests.cpp
     MapCameraTests.cpp
     MapViewTests.cpp
     SelectionTests.cpp
+    ${SRC}/Layout.cpp
     ${SRC}/Selection.cpp
     ${SRC}/data/BoardData.cpp
     ${SRC}/data/BoardWires.cpp
     ${SRC}/data/Topics.cpp
     ${SRC}/map/Lz4.cpp
     ${SRC}/map/MapCamera.cpp
-    ${SRC}/map/MapView.cpp)
+    ${SRC}/map/MapView.cpp
+    ${SRC}/ui/CompactPanel.cpp
+    ${SRC}/ui/TextLines.cpp)
 target_include_directories(BoardExplorerTests PRIVATE ${SRC})
 target_compile_options(BoardExplorerTests PRIVATE -Wall -Wextra)
 target_link_libraries(BoardExplorerTests PRIVATE GTest::gtest_main)
