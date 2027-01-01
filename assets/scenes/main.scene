@@ -1,0 +1,4592 @@
+{
+  "formatVersion": 1,
+  "objects": [
+    {
+      "active": true,
+      "id": 183,
+      "name": "Root",
+      "children": [
+        {
+          "active": true,
+          "id": 1,
+          "name": "Camera",
+          "children": [],
+          "components": [
+            {
+              "type": "DekiRendering::CameraComponent",
+              "properties": {
+                "clearColor": "#0D1424FF",
+                "orthoHeight": 45.0
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "id": 2,
+          "name": "Map",
+          "children": [],
+          "components": [
+            {
+              "type": "BoardMap",
+              "properties": {
+                "frontImage": {
+                  "guid": "19ae26eb-2f12-4d34-ae3f-0e9348e52bfb",
+                  "source": "19ae26eb-2f12-4d34-ae3f-0e9348e52bfb"
+                },
+                "backImage": {
+                  "guid": "804d53da-74a7-49ae-9049-098cff5d81d2",
+                  "source": "804d53da-74a7-49ae-9049-098cff5d81d2"
+                },
+                "copperImage": {
+                  "guid": "9320a73f-960b-4ad9-b37e-bdb52e282e0f",
+                  "source": "9320a73f-960b-4ad9-b37e-bdb52e282e0f"
+                },
+                "areaWidth": 860,
+                "areaHeight": 720,
+                "sortingOrder": 0
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "id": 3,
+          "name": "PanelBack",
+          "children": [],
+          "components": [
+            {
+              "type": "Deki2D::ShapeComponent",
+              "properties": {
+                "kind": "Rectangle",
+                "width": 26.25,
+                "height": 45.0,
+                "color": "#101A2EFF",
+                "cornerRadius": 0.0,
+                "sortingOrder": 8
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 26.875,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "id": 4,
+          "name": "PanelEdge",
+          "children": [],
+          "components": [
+            {
+              "type": "Deki2D::ShapeComponent",
+              "properties": {
+                "kind": "Rectangle",
+                "width": 0.0625,
+                "height": 45.0,
+                "color": "#22314EFF",
+                "cornerRadius": 0.0,
+                "sortingOrder": 9
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 13.78125,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "id": 5,
+          "name": "Brand",
+          "children": [],
+          "components": [
+            {
+              "type": "Deki2D::TextComponent",
+              "properties": {
+                "text": "ESP32-P4-PC",
+                "font": {
+                  "guid": "",
+                  "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                },
+                "fontSize": 34,
+                "width": 23.25,
+                "height": 2.75,
+                "color": "#FFFFFFFF",
+                "align": "Left",
+                "verticalAlign": "Middle",
+                "sortingOrder": 20
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 26.875,
+            "y": 19.375
+          }
+        },
+        {
+          "active": true,
+          "id": 6,
+          "name": "BrandSub",
+          "children": [],
+          "components": [
+            {
+              "type": "Deki2D::TextComponent",
+              "properties": {
+                "text": "Drawn by the board you are looking at",
+                "font": {
+                  "guid": "",
+                  "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                },
+                "fontSize": 17,
+                "width": 23.25,
+                "height": 1.625,
+                "color": "#96A8C6FF",
+                "align": "Left",
+                "verticalAlign": "Middle",
+                "sortingOrder": 20
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 26.875,
+            "y": 17.25
+          }
+        },
+        {
+          "active": true,
+          "id": 88,
+          "name": "List",
+          "children": [
+            {
+              "active": true,
+              "id": 7,
+              "name": "ListHead",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "Pick a topic, or click a part or a wire",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 23.25,
+                    "height": 1.5,
+                    "color": "#5CE1FFFF",
+                    "align": "Left",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": 14.5
+              }
+            },
+            {
+              "active": true,
+              "id": 14,
+              "name": "Row0",
+              "children": [
+                {
+                  "active": true,
+                  "id": 8,
+                  "name": "Row0Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 9,
+                  "name": "Row0Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 10,
+                  "name": "Row0Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 13,
+                  "name": "Row0Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 11,
+                      "name": "Row0CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 12,
+                      "name": "Row0CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "1",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": 11.78125
+              }
+            },
+            {
+              "active": true,
+              "id": 21,
+              "name": "Row1",
+              "children": [
+                {
+                  "active": true,
+                  "id": 15,
+                  "name": "Row1Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 16,
+                  "name": "Row1Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 17,
+                  "name": "Row1Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 20,
+                  "name": "Row1Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 18,
+                      "name": "Row1CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 19,
+                      "name": "Row1CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "2",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": 8.46875
+              }
+            },
+            {
+              "active": true,
+              "id": 28,
+              "name": "Row2",
+              "children": [
+                {
+                  "active": true,
+                  "id": 22,
+                  "name": "Row2Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 23,
+                  "name": "Row2Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 24,
+                  "name": "Row2Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 27,
+                  "name": "Row2Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 25,
+                      "name": "Row2CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 26,
+                      "name": "Row2CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "3",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": 5.15625
+              }
+            },
+            {
+              "active": true,
+              "id": 35,
+              "name": "Row3",
+              "children": [
+                {
+                  "active": true,
+                  "id": 29,
+                  "name": "Row3Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 30,
+                  "name": "Row3Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 31,
+                  "name": "Row3Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 34,
+                  "name": "Row3Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 32,
+                      "name": "Row3CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 33,
+                      "name": "Row3CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "4",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": 1.84375
+              }
+            },
+            {
+              "active": true,
+              "id": 42,
+              "name": "Row4",
+              "children": [
+                {
+                  "active": true,
+                  "id": 36,
+                  "name": "Row4Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 37,
+                  "name": "Row4Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 38,
+                  "name": "Row4Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 41,
+                  "name": "Row4Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 39,
+                      "name": "Row4CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 40,
+                      "name": "Row4CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "5",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -1.46875
+              }
+            },
+            {
+              "active": true,
+              "id": 49,
+              "name": "Row5",
+              "children": [
+                {
+                  "active": true,
+                  "id": 43,
+                  "name": "Row5Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 44,
+                  "name": "Row5Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 45,
+                  "name": "Row5Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 48,
+                  "name": "Row5Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 46,
+                      "name": "Row5CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 47,
+                      "name": "Row5CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "6",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -4.78125
+              }
+            },
+            {
+              "active": true,
+              "id": 56,
+              "name": "Row6",
+              "children": [
+                {
+                  "active": true,
+                  "id": 50,
+                  "name": "Row6Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 51,
+                  "name": "Row6Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 52,
+                  "name": "Row6Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 55,
+                  "name": "Row6Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 53,
+                      "name": "Row6CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 54,
+                      "name": "Row6CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "7",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -8.09375
+              }
+            },
+            {
+              "active": true,
+              "id": 63,
+              "name": "Row7",
+              "children": [
+                {
+                  "active": true,
+                  "id": 57,
+                  "name": "Row7Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 58,
+                  "name": "Row7Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 59,
+                  "name": "Row7Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 62,
+                  "name": "Row7Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 60,
+                      "name": "Row7CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 61,
+                      "name": "Row7CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "8",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -11.40625
+              }
+            },
+            {
+              "active": true,
+              "id": 70,
+              "name": "Row8",
+              "children": [
+                {
+                  "active": true,
+                  "id": 64,
+                  "name": "Row8Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 2.9375,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 65,
+                  "name": "Row8Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 21,
+                        "width": 17.0,
+                        "height": 2.9375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 66,
+                  "name": "Row8Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.75,
+                        "height": 0.75,
+                        "color": "#FFFFFFFF",
+                        "cornerRadius": 0.375,
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -10.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 69,
+                  "name": "Row8Key",
+                  "children": [
+                    {
+                      "active": true,
+                      "id": 67,
+                      "name": "Row8CapBack",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::ShapeComponent",
+                          "properties": {
+                            "kind": "Rectangle",
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#0F1930FF",
+                            "cornerRadius": 0.4375,
+                            "sortingOrder": 13
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    },
+                    {
+                      "active": true,
+                      "id": 68,
+                      "name": "Row8CapText",
+                      "children": [],
+                      "components": [
+                        {
+                          "type": "Deki2D::TextComponent",
+                          "properties": {
+                            "text": "9",
+                            "font": {
+                              "guid": "",
+                              "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                            },
+                            "fontSize": 14,
+                            "width": 1.625,
+                            "height": 1.625,
+                            "color": "#7F93B8FF",
+                            "align": "Center",
+                            "verticalAlign": "Middle",
+                            "sortingOrder": 20
+                          }
+                        }
+                      ],
+                      "transform": {
+                        "rotation": 0.0,
+                        "scaleX": 1.0,
+                        "scaleY": 1.0,
+                        "x": 0.0,
+                        "y": 0.0
+                      }
+                    }
+                  ],
+                  "components": [],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 9.875,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -14.71875
+              }
+            },
+            {
+              "active": true,
+              "id": 71,
+              "name": "ListFoot",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "Drag to move.  Wheel to zoom.",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 15,
+                    "width": 23.25,
+                    "height": 1.5,
+                    "color": "#7F93B8FF",
+                    "align": "Left",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -17.25
+              }
+            },
+            {
+              "active": true,
+              "id": 74,
+              "name": "Cap0",
+              "children": [
+                {
+                  "active": true,
+                  "id": 72,
+                  "name": "Cap0Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 1.5,
+                        "height": 1.5,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.4375,
+                        "sortingOrder": 13
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 73,
+                  "name": "Cap0Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "T",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 1.5,
+                        "height": 1.5,
+                        "color": "#96A8C6FF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 16.0,
+                "y": -19.3125
+              }
+            },
+            {
+              "active": true,
+              "id": 77,
+              "name": "Cap1",
+              "children": [
+                {
+                  "active": true,
+                  "id": 75,
+                  "name": "Cap1Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 1.5,
+                        "height": 1.5,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.4375,
+                        "sortingOrder": 13
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 76,
+                  "name": "Cap1Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "B",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 1.5,
+                        "height": 1.5,
+                        "color": "#96A8C6FF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 20.75,
+                "y": -19.3125
+              }
+            },
+            {
+              "active": true,
+              "id": 80,
+              "name": "Cap2",
+              "children": [
+                {
+                  "active": true,
+                  "id": 78,
+                  "name": "Cap2Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 1.5,
+                        "height": 1.5,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.4375,
+                        "sortingOrder": 13
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 79,
+                  "name": "Cap2Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "C",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 1.5,
+                        "height": 1.5,
+                        "color": "#96A8C6FF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 27.125,
+                "y": -19.3125
+              }
+            },
+            {
+              "active": true,
+              "id": 83,
+              "name": "Cap3",
+              "children": [
+                {
+                  "active": true,
+                  "id": 81,
+                  "name": "Cap3Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 3.5,
+                        "height": 1.5,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.4375,
+                        "sortingOrder": 13
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 82,
+                  "name": "Cap3Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "Space",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 3.5,
+                        "height": 1.5,
+                        "color": "#96A8C6FF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 34.25,
+                "y": -19.3125
+              }
+            },
+            {
+              "active": true,
+              "id": 84,
+              "name": "CapText0",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "top",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 15,
+                    "width": 4.375,
+                    "height": 1.5,
+                    "color": "#7F93B8FF",
+                    "align": "Left",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 19.4375,
+                "y": -19.3125
+              }
+            },
+            {
+              "active": true,
+              "id": 85,
+              "name": "CapText1",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "bottom",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 15,
+                    "width": 4.375,
+                    "height": 1.5,
+                    "color": "#7F93B8FF",
+                    "align": "Left",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 24.1875,
+                "y": -19.3125
+              }
+            },
+            {
+              "active": true,
+              "id": 86,
+              "name": "CapText2",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "copper",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 15,
+                    "width": 4.375,
+                    "height": 1.5,
+                    "color": "#7F93B8FF",
+                    "align": "Left",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 30.5625,
+                "y": -19.3125
+              }
+            },
+            {
+              "active": true,
+              "id": 87,
+              "name": "CapText3",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "next",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 15,
+                    "width": 4.375,
+                    "height": 1.5,
+                    "color": "#7F93B8FF",
+                    "align": "Left",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 38.6875,
+                "y": -19.3125
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 121,
+          "name": "Detail",
+          "children": [
+            {
+              "active": true,
+              "id": 92,
+              "name": "Back",
+              "children": [
+                {
+                  "active": true,
+                  "id": 89,
+                  "name": "BackBack",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 5.75,
+                        "height": 2.0,
+                        "color": "#182640FF",
+                        "cornerRadius": 1.0,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 90,
+                  "name": "BackText",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "   Back",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 16,
+                        "width": 5.75,
+                        "height": 2.0,
+                        "color": "#FFFFFFFF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 91,
+                  "name": "BackArrow",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Triangle",
+                        "direction": "Left",
+                        "width": 0.4375,
+                        "height": 0.625,
+                        "color": "#96A8C6FF",
+                        "sortingOrder": 14
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -1.75,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 18.125,
+                "y": 14.5
+              }
+            },
+            {
+              "active": true,
+              "id": 93,
+              "name": "DetailMark",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 0.375,
+                    "height": 2.25,
+                    "color": "#FFFFFFFF",
+                    "cornerRadius": 0.1875,
+                    "sortingOrder": 12
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 15.4375,
+                "y": 11.5
+              }
+            },
+            {
+              "active": true,
+              "id": 94,
+              "name": "DetailTitle",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 32,
+                    "width": 22.0,
+                    "height": 2.75,
+                    "color": "#FFFFFFFF",
+                    "align": "Left",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 27.5,
+                "y": 11.5
+              }
+            },
+            {
+              "active": true,
+              "id": 95,
+              "name": "DetailText",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 17,
+                    "width": 23.25,
+                    "height": 10.0,
+                    "color": "#D3DDEEFF",
+                    "align": "Left",
+                    "verticalAlign": "Top",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": 4.75
+              }
+            },
+            {
+              "active": true,
+              "id": 99,
+              "name": "Item0",
+              "children": [
+                {
+                  "active": true,
+                  "id": 96,
+                  "name": "Item0Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 3.0,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 97,
+                  "name": "Item0Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 17,
+                        "width": 21.5,
+                        "height": 1.375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.625
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 98,
+                  "name": "Item0Does",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 21.5,
+                        "height": 1.25,
+                        "color": "#96A8C6FF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": -0.625
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -0.875
+              }
+            },
+            {
+              "active": true,
+              "id": 103,
+              "name": "Item1",
+              "children": [
+                {
+                  "active": true,
+                  "id": 100,
+                  "name": "Item1Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 3.0,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 101,
+                  "name": "Item1Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 17,
+                        "width": 21.5,
+                        "height": 1.375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.625
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 102,
+                  "name": "Item1Does",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 21.5,
+                        "height": 1.25,
+                        "color": "#96A8C6FF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": -0.625
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -4.25
+              }
+            },
+            {
+              "active": true,
+              "id": 107,
+              "name": "Item2",
+              "children": [
+                {
+                  "active": true,
+                  "id": 104,
+                  "name": "Item2Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 3.0,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 105,
+                  "name": "Item2Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 17,
+                        "width": 21.5,
+                        "height": 1.375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.625
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 106,
+                  "name": "Item2Does",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 21.5,
+                        "height": 1.25,
+                        "color": "#96A8C6FF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": -0.625
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -7.625
+              }
+            },
+            {
+              "active": true,
+              "id": 111,
+              "name": "Item3",
+              "children": [
+                {
+                  "active": true,
+                  "id": 108,
+                  "name": "Item3Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 3.0,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 109,
+                  "name": "Item3Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 17,
+                        "width": 21.5,
+                        "height": 1.375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.625
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 110,
+                  "name": "Item3Does",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 21.5,
+                        "height": 1.25,
+                        "color": "#96A8C6FF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": -0.625
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -11.0
+              }
+            },
+            {
+              "active": true,
+              "id": 115,
+              "name": "Item4",
+              "children": [
+                {
+                  "active": true,
+                  "id": 112,
+                  "name": "Item4Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 3.0,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 113,
+                  "name": "Item4Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 17,
+                        "width": 21.5,
+                        "height": 1.375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.625
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 114,
+                  "name": "Item4Does",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 21.5,
+                        "height": 1.25,
+                        "color": "#96A8C6FF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": -0.625
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -14.375
+              }
+            },
+            {
+              "active": true,
+              "id": 119,
+              "name": "Item5",
+              "children": [
+                {
+                  "active": true,
+                  "id": 116,
+                  "name": "Item5Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 23.25,
+                        "height": 3.0,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 12
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 117,
+                  "name": "Item5Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 17,
+                        "width": 21.5,
+                        "height": 1.375,
+                        "color": "#FFFFFFFF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.625
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 118,
+                  "name": "Item5Does",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": " ",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 14,
+                        "width": 21.5,
+                        "height": 1.25,
+                        "color": "#96A8C6FF",
+                        "align": "Left",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 20
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": -0.625
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -17.75
+              }
+            },
+            {
+              "active": true,
+              "id": 120,
+              "name": "DetailFacts",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 15,
+                    "width": 23.25,
+                    "height": 2.75,
+                    "color": "#5CE1FFFF",
+                    "align": "Left",
+                    "verticalAlign": "Bottom",
+                    "sortingOrder": 20
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 26.875,
+                "y": -20.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "id": 124,
+          "name": "Side0",
+          "children": [
+            {
+              "active": true,
+              "id": 122,
+              "name": "Side0Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.5,
+                    "height": 2.375,
+                    "color": "#182640FF",
+                    "cornerRadius": 0.625,
+                    "sortingOrder": 31
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 123,
+              "name": "Side0Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "Top",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 17,
+                    "width": 5.5,
+                    "height": 2.375,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": -36.125,
+            "y": -20.1875
+          }
+        },
+        {
+          "active": true,
+          "id": 127,
+          "name": "Side1",
+          "children": [
+            {
+              "active": true,
+              "id": 125,
+              "name": "Side1Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.5,
+                    "height": 2.375,
+                    "color": "#182640FF",
+                    "cornerRadius": 0.625,
+                    "sortingOrder": 31
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 126,
+              "name": "Side1Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "Bottom",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 17,
+                    "width": 5.5,
+                    "height": 2.375,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": -30.375,
+            "y": -20.1875
+          }
+        },
+        {
+          "active": true,
+          "id": 130,
+          "name": "Side2",
+          "children": [
+            {
+              "active": true,
+              "id": 128,
+              "name": "Side2Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.5,
+                    "height": 2.375,
+                    "color": "#182640FF",
+                    "cornerRadius": 0.625,
+                    "sortingOrder": 31
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 129,
+              "name": "Side2Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": "Copper",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 17,
+                    "width": 5.5,
+                    "height": 2.375,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": -24.625,
+            "y": -20.1875
+          }
+        },
+        {
+          "active": false,
+          "id": 147,
+          "name": "Layers",
+          "children": [
+            {
+              "active": true,
+              "id": 134,
+              "name": "Layer0",
+              "children": [
+                {
+                  "active": true,
+                  "id": 131,
+                  "name": "Layer0Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 31
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 132,
+                  "name": "Layer0Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "Top",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 16,
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#FFFFFFFF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 133,
+                  "name": "Layer0Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.625,
+                        "height": 0.625,
+                        "color": "#EC544EFF",
+                        "cornerRadius": 0.3125,
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -2.4375,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": -35.5625,
+                "y": -17.1875
+              }
+            },
+            {
+              "active": true,
+              "id": 138,
+              "name": "Layer1",
+              "children": [
+                {
+                  "active": true,
+                  "id": 135,
+                  "name": "Layer1Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 31
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 136,
+                  "name": "Layer1Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "Power",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 16,
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#FFFFFFFF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 137,
+                  "name": "Layer1Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.625,
+                        "height": 0.625,
+                        "color": "#F0B446FF",
+                        "cornerRadius": 0.3125,
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -2.4375,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": -28.5625,
+                "y": -17.1875
+              }
+            },
+            {
+              "active": true,
+              "id": 142,
+              "name": "Layer2",
+              "children": [
+                {
+                  "active": true,
+                  "id": 139,
+                  "name": "Layer2Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 31
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 140,
+                  "name": "Layer2Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "Ground",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 16,
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#FFFFFFFF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 141,
+                  "name": "Layer2Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.625,
+                        "height": 0.625,
+                        "color": "#46BE82FF",
+                        "cornerRadius": 0.3125,
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -2.4375,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": -21.5625,
+                "y": -17.1875
+              }
+            },
+            {
+              "active": true,
+              "id": 146,
+              "name": "Layer3",
+              "children": [
+                {
+                  "active": true,
+                  "id": 143,
+                  "name": "Layer3Back",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#182640FF",
+                        "cornerRadius": 0.625,
+                        "sortingOrder": 31
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 144,
+                  "name": "Layer3Text",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::TextComponent",
+                      "properties": {
+                        "text": "Bottom",
+                        "font": {
+                          "guid": "",
+                          "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                        },
+                        "fontSize": 16,
+                        "width": 6.625,
+                        "height": 2.125,
+                        "color": "#FFFFFFFF",
+                        "align": "Center",
+                        "verticalAlign": "Middle",
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": 0.0,
+                    "y": 0.0
+                  }
+                },
+                {
+                  "active": true,
+                  "id": 145,
+                  "name": "Layer3Dot",
+                  "children": [],
+                  "components": [
+                    {
+                      "type": "Deki2D::ShapeComponent",
+                      "properties": {
+                        "kind": "Rectangle",
+                        "width": 0.625,
+                        "height": 0.625,
+                        "color": "#548CF0FF",
+                        "cornerRadius": 0.3125,
+                        "sortingOrder": 33
+                      }
+                    }
+                  ],
+                  "transform": {
+                    "rotation": 0.0,
+                    "scaleX": 1.0,
+                    "scaleY": 1.0,
+                    "x": -2.4375,
+                    "y": 0.0
+                  }
+                }
+              ],
+              "components": [],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": -14.5625,
+                "y": -17.1875
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "id": 151,
+          "name": "Farther",
+          "children": [
+            {
+              "active": true,
+              "id": 148,
+              "name": "FartherBack",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 2.375,
+                    "height": 2.375,
+                    "color": "#182640FF",
+                    "cornerRadius": 0.625,
+                    "sortingOrder": 31
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 149,
+              "name": "FartherText",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 22,
+                    "width": 2.375,
+                    "height": 2.375,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 150,
+              "name": "Minus",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 0.75,
+                    "height": 0.125,
+                    "color": "#FFFFFFFF",
+                    "cornerRadius": 0.0625,
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 6.9375,
+            "y": -20.1875
+          }
+        },
+        {
+          "active": true,
+          "id": 152,
+          "name": "ZoomBack",
+          "children": [],
+          "components": [
+            {
+              "type": "Deki2D::ShapeComponent",
+              "properties": {
+                "kind": "Rectangle",
+                "width": 7.375,
+                "height": 2.375,
+                "color": "#182640FF",
+                "cornerRadius": 0.625,
+                "sortingOrder": 30
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 9.4375,
+            "y": -20.1875
+          }
+        },
+        {
+          "active": true,
+          "id": 153,
+          "name": "ZoomText",
+          "children": [],
+          "components": [
+            {
+              "type": "Deki2D::TextComponent",
+              "properties": {
+                "text": "1x",
+                "font": {
+                  "guid": "",
+                  "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                },
+                "fontSize": 17,
+                "width": 2.5,
+                "height": 2.375,
+                "color": "#FFFFFFFF",
+                "align": "Center",
+                "verticalAlign": "Middle",
+                "sortingOrder": 33
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 9.4375,
+            "y": -20.1875
+          }
+        },
+        {
+          "active": true,
+          "id": 158,
+          "name": "Nearer",
+          "children": [
+            {
+              "active": true,
+              "id": 154,
+              "name": "NearerBack",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 2.375,
+                    "height": 2.375,
+                    "color": "#182640FF",
+                    "cornerRadius": 0.625,
+                    "sortingOrder": 31
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 155,
+              "name": "NearerText",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 22,
+                    "width": 2.375,
+                    "height": 2.375,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 156,
+              "name": "Plus",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 0.75,
+                    "height": 0.125,
+                    "color": "#FFFFFFFF",
+                    "cornerRadius": 0.0625,
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 157,
+              "name": "Plus2",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 0.125,
+                    "height": 0.75,
+                    "color": "#FFFFFFFF",
+                    "cornerRadius": 0.0625,
+                    "sortingOrder": 33
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 11.9375,
+            "y": -20.1875
+          }
+        },
+        {
+          "active": false,
+          "id": 161,
+          "name": "Label0",
+          "children": [
+            {
+              "active": true,
+              "id": 159,
+              "name": "Label0Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.0,
+                    "height": 1.625,
+                    "color": "#2A3F6CF8",
+                    "cornerRadius": 0.8125,
+                    "sortingOrder": 24
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 160,
+              "name": "Label0Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 22.5,
+                    "height": 1.625,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 25
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 164,
+          "name": "Label1",
+          "children": [
+            {
+              "active": true,
+              "id": 162,
+              "name": "Label1Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.0,
+                    "height": 1.625,
+                    "color": "#2A3F6CF8",
+                    "cornerRadius": 0.8125,
+                    "sortingOrder": 24
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 163,
+              "name": "Label1Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 22.5,
+                    "height": 1.625,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 25
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 167,
+          "name": "Label2",
+          "children": [
+            {
+              "active": true,
+              "id": 165,
+              "name": "Label2Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.0,
+                    "height": 1.625,
+                    "color": "#2A3F6CF8",
+                    "cornerRadius": 0.8125,
+                    "sortingOrder": 24
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 166,
+              "name": "Label2Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 22.5,
+                    "height": 1.625,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 25
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 170,
+          "name": "Label3",
+          "children": [
+            {
+              "active": true,
+              "id": 168,
+              "name": "Label3Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.0,
+                    "height": 1.625,
+                    "color": "#2A3F6CF8",
+                    "cornerRadius": 0.8125,
+                    "sortingOrder": 24
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 169,
+              "name": "Label3Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 22.5,
+                    "height": 1.625,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 25
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 173,
+          "name": "Label4",
+          "children": [
+            {
+              "active": true,
+              "id": 171,
+              "name": "Label4Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.0,
+                    "height": 1.625,
+                    "color": "#2A3F6CF8",
+                    "cornerRadius": 0.8125,
+                    "sortingOrder": 24
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 172,
+              "name": "Label4Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 22.5,
+                    "height": 1.625,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 25
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 176,
+          "name": "Label5",
+          "children": [
+            {
+              "active": true,
+              "id": 174,
+              "name": "Label5Back",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.0,
+                    "height": 1.625,
+                    "color": "#2A3F6CF8",
+                    "cornerRadius": 0.8125,
+                    "sortingOrder": 24
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 175,
+              "name": "Label5Text",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 22.5,
+                    "height": 1.625,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 25
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 179,
+          "name": "Tip",
+          "children": [
+            {
+              "active": true,
+              "id": 177,
+              "name": "TipBack",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::ShapeComponent",
+                  "properties": {
+                    "kind": "Rectangle",
+                    "width": 5.0,
+                    "height": 1.625,
+                    "color": "#22406CF8",
+                    "cornerRadius": 0.8125,
+                    "sortingOrder": 40
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            },
+            {
+              "active": true,
+              "id": 178,
+              "name": "TipText",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::TextComponent",
+                  "properties": {
+                    "text": " ",
+                    "font": {
+                      "guid": "",
+                      "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"
+                    },
+                    "fontSize": 16,
+                    "width": 22.5,
+                    "height": 1.625,
+                    "color": "#FFFFFFFF",
+                    "align": "Center",
+                    "verticalAlign": "Middle",
+                    "sortingOrder": 41
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.0,
+                "y": 0.0
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": false,
+          "id": 181,
+          "name": "Pointer",
+          "children": [
+            {
+              "active": true,
+              "id": 180,
+              "name": "PointerArrow",
+              "children": [],
+              "components": [
+                {
+                  "type": "Deki2D::SpriteComponent",
+                  "properties": {
+                    "sprite": {
+                      "guid": "0c5b1d52-93f1-4b0e-8a37-6d1f2e9c4a85",
+                      "source": "0c5b1d52-93f1-4b0e-8a37-6d1f2e9c4a85"
+                    },
+                    "sortingOrder": 50
+                  }
+                }
+              ],
+              "transform": {
+                "rotation": 0.0,
+                "scaleX": 1.0,
+                "scaleY": 1.0,
+                "x": 0.5,
+                "y": -0.6875
+              }
+            }
+          ],
+          "components": [],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "id": 182,
+          "name": "Explorer",
+          "children": [],
+          "components": [
+            {
+              "type": "Explorer",
+              "properties": {
+                "idleSeconds": 45.0,
+                "topicSeconds": 10.0,
+                "showFirst": ""
+              }
+            }
+          ],
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "components": [],
+      "transform": {
+        "rotation": 0.0,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  ]
+}

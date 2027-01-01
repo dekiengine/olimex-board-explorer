@@ -1,0 +1,42 @@
+{
+  "id": "olimex_esp32_p4_pc",
+  "displayName": "Olimex ESP32-P4-PC",
+  "family": "espressif",
+  "framework": "espidf",
+  "frameworkOptions": {
+    "idfTarget": "esp32p4",
+    "mcuChip": "esp32p4",
+    "cpuFreqHz": 360000000,
+    "flashSize": 16777216,
+    "sdkconfig": [
+      "CONFIG_ESP32P4_SELECTS_REV_LESS_V3=y",
+      "CONFIG_ESP32P4_REV_MIN_100=y",
+      "CONFIG_CACHE_L2_CACHE_256KB=y",
+      "CONFIG_CACHE_L2_CACHE_LINE_128B=y",
+      "CONFIG_SPIRAM_XIP_FROM_PSRAM=y",
+      "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y",
+      "CONFIG_LCD_DSI_ISR_CACHE_SAFE=y",
+      "CONFIG_ESP_SYSTEM_ALLOW_RTC_FAST_MEM_AS_HEAP=n"
+    ]
+  },
+  "externalMemorySize": 33554432,
+  "screenWidth": 1280,
+  "screenHeight": 720,
+  "colorFormat": "RGB888",
+  "provides": [
+    "filesystem",
+    "threads",
+    "psram",
+    "spi",
+    "i2c",
+    "external-storage"
+  ],
+  "requiresPackages": [
+    "deki-esp32-integration",
+    "deki-display"
+  ],
+  "defines": [
+    "ESP32"
+  ],
+  "bootScene": "platforms/olimex_esp32_p4_pc/boot.scene"
+}

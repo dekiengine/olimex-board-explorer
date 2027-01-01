@@ -1,0 +1,212 @@
+{
+  "lockVersion": 1,
+  "packages": {
+    "deki-2d": {
+      "commit": "6f350399bb0c3c8c9bdb8a7792771842edd5e80d",
+      "displayName": "deki-2d",
+      "installedVersion": "0.72.0",
+      "name": "deki-2d",
+      "packageType": "deki_package",
+      "requires": [
+        "deki-rendering",
+        "deki-input"
+      ],
+      "source": "custom"
+    },
+    "deki-audio": {
+      "commit": "77c720a5fafcbc3571164d16e628658f0b31b77d",
+      "description": "Audio playback peripheral interface with MAX98357 (I²S) backend",
+      "displayName": "Audio",
+      "installedVersion": "0.72.0",
+      "name": "dekiengine/deki-audio",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-olimex-boards",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-audio"
+    },
+    "deki-ble": {
+      "commit": "dde13e73df2b1be31e748f5ee31504ec72591f40",
+      "description": "Bluetooth Low Energy interface: scanning, advertising, GATT server, connections",
+      "displayName": "BLE (abstract)",
+      "installedVersion": "0.60.0",
+      "name": "dekiengine/deki-ble",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-esp32-integration",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-ble"
+    },
+    "deki-desktop-integration": {
+      "commit": "d72e4e85f045ea33f045c6ef901949880cef491d",
+      "displayName": "deki-desktop-integration",
+      "installedVersion": "0.60.0",
+      "name": "deki-desktop-integration",
+      "packageType": "deki_package",
+      "source": "custom"
+    },
+    "deki-display": {
+      "commit": "34436b17707016452ce6f5bb0cab2cf48c11ff26",
+      "displayName": "deki-display",
+      "installedVersion": "0.72.0",
+      "name": "deki-display",
+      "packageType": "deki_package",
+      "requires": [
+        "deki-spi",
+        "deki-gpio",
+        "deki-i2c",
+        "deki-input",
+        "deki-rendering"
+      ],
+      "source": "custom"
+    },
+    "deki-esp32-integration": {
+      "commit": "f0cb331cb19685388b482a6561462a0cf674c710",
+      "displayName": "deki-esp32-integration",
+      "installedVersion": "0.72.0",
+      "name": "deki-esp32-integration",
+      "packageType": "deki_package",
+      "requires": [
+        "deki-wifi",
+        "deki-ble",
+        "deki-http",
+        "deki-i2s",
+        "deki-uart",
+        "deki-i2c",
+        "deki-gpio",
+        "deki-sdcard",
+        "deki-rendering"
+      ],
+      "source": "custom"
+    },
+    "deki-gpio": {
+      "commit": "0d6a46b8d3301dbd0b1681ebe7d60efb70ada91a",
+      "displayName": "deki-gpio",
+      "installedVersion": "0.60.0",
+      "name": "deki-gpio",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-display",
+      "source": "custom"
+    },
+    "deki-http": {
+      "commit": "d684fd638d389bf1b4535bbe05f3c73e05ebbf95",
+      "description": "HTTP client facade with WinHTTP and curl backends",
+      "displayName": "HTTP",
+      "installedVersion": "0.60.0",
+      "name": "dekiengine/deki-http",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-esp32-integration",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-http"
+    },
+    "deki-i2c": {
+      "commit": "fb4e5fc489b53e3dff4fac02d1c13182a9ff08f7",
+      "displayName": "deki-i2c",
+      "installedVersion": "0.60.0",
+      "name": "deki-i2c",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-display",
+      "source": "custom"
+    },
+    "deki-i2s": {
+      "commit": "6c9aada86f94c7655deb482e4f7e7d9cd4600374",
+      "description": "I²S audio bus peripheral interface",
+      "displayName": "I2S",
+      "installedVersion": "0.72.0",
+      "name": "dekiengine/deki-i2s",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-esp32-integration",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-i2s"
+    },
+    "deki-input": {
+      "commit": "64c8d6372b922cab5d57ec5bbf30dd2e7ab7ad83",
+      "displayName": "deki-input",
+      "installedVersion": "0.72.0",
+      "name": "deki-input",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-2d",
+      "source": "custom"
+    },
+    "deki-olimex-boards": {
+      "commit": "27c62c201ad99f4cf7c681e27e3a3cea11e0c202",
+      "displayName": "deki-olimex-boards",
+      "installedVersion": "0.72.0",
+      "name": "deki-olimex-boards",
+      "packageType": "deki_package",
+      "requires": [
+        "deki-esp32-integration",
+        "deki-display",
+        "deki-input",
+        "deki-gpio",
+        "deki-i2c",
+        "deki-sdcard",
+        "deki-audio",
+        "deki-i2s"
+      ],
+      "source": "custom"
+    },
+    "deki-rendering": {
+      "commit": "2307f48edbfb321bd1a94ca88f06556db4e79502",
+      "displayName": "deki-rendering",
+      "installedVersion": "0.72.0",
+      "name": "deki-rendering",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-2d",
+      "source": "custom"
+    },
+    "deki-sdcard": {
+      "commit": "7f5ceb08c844b822e679810b4e0b69c928761de7",
+      "description": "SD card interface: mount, card state, capacity, and filesystem access",
+      "displayName": "SD Card",
+      "installedVersion": "0.60.0",
+      "name": "dekiengine/deki-sdcard",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-esp32-integration",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-sdcard"
+    },
+    "deki-sdl3-integration": {
+      "commit": "2279e12336d4a4eb222556a75bb9ee57d5f4e70d",
+      "displayName": "deki-sdl3-integration",
+      "installedVersion": "0.72.0",
+      "name": "deki-sdl3-integration",
+      "packageType": "deki_package",
+      "requires": [
+        "deki-input"
+      ],
+      "source": "custom"
+    },
+    "deki-spi": {
+      "commit": "4d27ac5e073c5d6a8a23aca9e6b71465f729e647",
+      "description": "SPI buses and their devices: a boot step that starts a bus, shared by displays, SD cards and radios. The platform package supplies the backend",
+      "displayName": "SPI",
+      "installedVersion": "0.60.0",
+      "name": "dekiengine/deki-spi",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-display",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-spi"
+    },
+    "deki-uart": {
+      "commit": "1ffceda40ff035aa7b6738341fd91871baccb7da",
+      "description": "UART serial peripheral interface",
+      "displayName": "UART",
+      "installedVersion": "0.60.0",
+      "name": "dekiengine/deki-uart",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-esp32-integration",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-uart"
+    },
+    "deki-wifi": {
+      "commit": "d2ef9b8380ac1babd2a85946f05af445022312f7",
+      "description": "WiFi interface: connect, disconnect, state, and access point scanning",
+      "displayName": "WiFi (abstract)",
+      "installedVersion": "0.60.0",
+      "name": "dekiengine/deki-wifi",
+      "packageType": "deki_package",
+      "resolvedBy": "deki-esp32-integration",
+      "source": "custom",
+      "url": "https://github.com/dekiengine/deki-wifi"
+    }
+  }
+}

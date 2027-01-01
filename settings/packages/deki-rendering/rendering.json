@@ -1,0 +1,8 @@
+{
+  "Rendering": {
+    "bandRows": 16,
+    "frameMode": "Auto",
+    "redrawChanges": true,
+    "changesOnTwoCores": true
+  }
+}

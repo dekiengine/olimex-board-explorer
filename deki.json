@@ -1,0 +1,15 @@
+{
+  "activePlatformId": "olimex_esp32_p4_pc",
+  "engine": "deki",
+  "engineVersion": "0.72.0",
+  "forceIncludeGuids": [],
+  "lastSavedBy": "0.72.0",
+  "name": "olimex-board-explorer",
+  "renderPipelineGuid": "9ca90d17-5869-4704-a091-1f9a42169cca",
+  "startupScene": "scenes/main.scene",
+  "structure": "v5",
+  "tags": [
+    "transform_2d"
+  ],
+  "version": "1.0"
+}

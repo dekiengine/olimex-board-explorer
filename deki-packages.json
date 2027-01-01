@@ -1,0 +1,35 @@
+{
+  "packages": {
+    "deki-2d": {
+      "version": "0.72.0"
+    },
+    "deki-desktop-integration": {
+      "version": "0.60.0"
+    },
+    "deki-display": {
+      "version": "0.72.0"
+    },
+    "deki-esp32-integration": {
+      "version": "0.72.0"
+    },
+    "deki-gpio": {
+      "version": "0.60.0"
+    },
+    "deki-i2c": {
+      "version": "0.60.0"
+    },
+    "deki-input": {
+      "version": "0.72.0"
+    },
+    "deki-olimex-boards": {
+      "version": "0.72.0"
+    },
+    "deki-rendering": {
+      "version": "0.72.0"
+    },
+    "deki-sdl3-integration": {
+      "version": "0.72.0"
+    }
+  },
+  "schemaVersion": 1
+}

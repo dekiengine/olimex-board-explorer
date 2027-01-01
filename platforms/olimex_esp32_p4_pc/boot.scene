@@ -1,0 +1,155 @@
+{
+  "formatVersion": 1,
+  "objects": [
+    {
+      "active": true,
+      "children": [
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "channel": 3,
+                "millivolts": 2500
+              },
+              "type": "DekiEsp32::ESP32LdoSetup"
+            }
+          ],
+          "id": 600,
+          "name": "LDO 3 (2.5 V, DSI PHY)",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "i2cHz": 100000,
+                "i2cPort": 0,
+                "sclPin": 8,
+                "sdaPin": 7
+              },
+              "type": "DekiI2c::I2CBusComponent"
+            }
+          ],
+          "id": 601,
+          "name": "I2C Bus (HDMI bridge, sound chip, UEXT)",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "frameBuffers": 3,
+                "i2cPort": 0,
+                "resolution": "Size1280x720"
+              },
+              "type": "DekiDisplay::HdmiDisplayComponent"
+            }
+          ],
+          "id": 602,
+          "name": "HDMI (LT8912B)",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        },
+        {
+          "active": true,
+          "children": [],
+          "components": [
+            {
+              "properties": {
+                "hubResetPin": 21,
+                "mouseSpeed": 1.0
+              },
+              "type": "DekiInput::UsbKeyboardMouseComponent"
+            }
+          ],
+          "id": 604,
+          "name": "USB Keyboard and Mouse (hub reset GPIO 21)",
+          "transform": {
+            "rotation": 0.0,
+            "scaleX": 1.0,
+            "scaleY": 1.0,
+            "x": 0.0,
+            "y": 0.0
+          }
+        }
+      ],
+      "components": [
+        {
+          "properties": {
+            "setupComponents": [
+              {
+                "id": 600,
+                "typeId": 2263864890
+              },
+              {
+                "id": 601,
+                "typeId": 1919918867
+              },
+              {
+                "id": 602,
+                "typeId": 3122328147
+              },
+              {
+                "id": 603,
+                "typeId": 1840916425
+              },
+              {
+                "id": 604,
+                "typeId": 2591140775
+              },
+              {
+                "id": 605,
+                "typeId": 2263864890
+              },
+              {
+                "id": 606,
+                "typeId": 3968078442
+              },
+              {
+                "id": 607,
+                "typeId": 4082406193
+              },
+              {
+                "id": 608,
+                "typeId": 86695058
+              }
+            ]
+          },
+          "type": "Deki::PlatformSetupComponent"
+        }
+      ],
+      "id": 1,
+      "name": "Setup",
+      "transform": {
+        "rotation": 0.0,
+        "scaleX": 1.0,
+        "scaleY": 1.0,
+        "x": 0.0,
+        "y": 0.0
+      }
+    }
+  ]
+}
