@@ -11,7 +11,7 @@ constinit const std::string_view kGroundText = kGroundSaid;
 static constexpr Topic kAllTopics[] = {
     { "Processor",
       "ESP32-P4",
-      "Two RISC-V cores and 32 MB of memory in one chip. It draws all that you see here by itself: no Linux, no "
+      "Two RISC-V cores and 32 MB of memory in one chip. On the board it draws this map by itself: no Linux, no "
       "graphics card. The flash beside it keeps the program while the power is off.",
       { "U1", "U3", "Q3", "Q1" },
       false,

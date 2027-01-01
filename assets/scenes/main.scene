@@ -156,7 +156,7 @@
             {
               "type": "Deki2D::TextComponent",
               "properties": {
-                "text": "Drawn by the board you are looking at",
+                "text": "This map runs on the board itself",
                 "font": {
                   "guid": "",
                   "source": "7cda8d97-3f08-ad42-f7d6-c33f32324c4d"

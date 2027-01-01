@@ -42,8 +42,9 @@ a keyboard is plugged in.
 2. Open **Build → Build Panel** and choose **Olimex ESP32-P4-PC**.
 3. Choose the board under **Deploy To** and press **Build & Flash**.
 
-To try it without a board, press Play in the editor: it runs on the PC the same
-way.
+To try it without a board, press Play in the editor, or
+[open it in a browser](https://dekiengine.com/play/olimex/). The **Web** platform
+builds that one.
 
 The map shows revision D of the board. The program runs on revision C too. Deki's
 support for the board is experimental, and a revision C can freeze now and then;

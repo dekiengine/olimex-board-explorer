@@ -262,7 +262,7 @@ def scene(show_first):
         thing('PanelBack', box(SCREEN_WIDTH - MAP_WIDTH, SCREEN_HEIGHT, PANEL, 0, 8), at=(PANEL_MIDDLE, middle_y)),
         thing('PanelEdge', box(1, SCREEN_HEIGHT, PANEL_EDGE, 0, 9), at=(MAP_WIDTH + 0.5, middle_y)),
         thing('Brand', text('ESP32-P4-PC', 34, PANEL_WIDTH, 44), at=(PANEL_MIDDLE, 50)),
-        thing('BrandSub', text('Drawn by the board you are looking at', 17, PANEL_WIDTH, 26, SOFT),
+        thing('BrandSub', text('This map runs on the board itself', 17, PANEL_WIDTH, 26, SOFT),
               at=(PANEL_MIDDLE, 84)),
         topic_list(),
         detail(),

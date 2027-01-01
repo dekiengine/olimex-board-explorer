@@ -1,7 +1,7 @@
 """What the board's main parts are called, and what each does: the panel's text."""
 
 NAMES = {
-    'U1': ('ESP32-P4', 'The processor: it draws what you see'),
+    'U1': ('ESP32-P4', 'The processor: on the board, it draws this map'),
     'U12': ('LT8912B', 'Turns the picture into HDMI'),
     'U2': ('IP101GRR', 'Speaks Ethernet with the network'),
     'U3': ('W25Q128', '16 MB of flash: this program lives here'),
