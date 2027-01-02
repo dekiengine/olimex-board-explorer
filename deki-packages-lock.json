@@ -118,9 +118,9 @@
       "url": "https://github.com/dekiengine/deki-i2s"
     },
     "deki-input": {
-      "commit": "64c8d6372b922cab5d57ec5bbf30dd2e7ab7ad83",
+      "commit": "020750a366cd3873848219a42c9a0cd3e00ff81b",
       "displayName": "deki-input",
-      "installedVersion": "0.72.0",
+      "installedVersion": "0.72.1",
       "name": "deki-input",
       "packageType": "deki_package",
       "resolvedBy": "deki-2d",
@@ -165,9 +165,9 @@
       "url": "https://github.com/dekiengine/deki-sdcard"
     },
     "deki-sdl3-integration": {
-      "commit": "2279e12336d4a4eb222556a75bb9ee57d5f4e70d",
+      "commit": "ad4ddd4bcc28539aa92ca037beda804b77b710ec",
       "displayName": "deki-sdl3-integration",
-      "installedVersion": "0.72.0",
+      "installedVersion": "0.72.3",
       "name": "deki-sdl3-integration",
       "packageType": "deki_package",
       "requires": [

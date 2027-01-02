@@ -19,7 +19,7 @@
       "version": "0.60.0"
     },
     "deki-input": {
-      "version": "0.72.0"
+      "version": "0.72.1"
     },
     "deki-olimex-boards": {
       "version": "0.72.0"
@@ -28,7 +28,7 @@
       "version": "0.72.0"
     },
     "deki-sdl3-integration": {
-      "version": "0.72.0"
+      "version": "0.72.3"
     }
   },
   "schemaVersion": 1
